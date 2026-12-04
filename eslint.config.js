@@ -14,14 +14,14 @@ export default defineConfig([
 			],
 		},
 		globals: {
-			esm: ["./*.{js,ts}", "test/mocha.env.js", "scripts/*.js"],
+			esm: ["./*.{js,ts}", "scripts/*.js"],
 			browser: ["src/**"],
 		},
 		html: {
 			"no-var": "off",
 			"vars-on-top": "off",
 		},
-		mocha: ["test/**"],
+		rstest: ["test/**"],
 		playwright: ["e2e/**"],
 	}),
 

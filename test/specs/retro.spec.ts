@@ -1,17 +1,17 @@
-import { expect } from "chai";
+import { describe, expect, it } from "@rstest/core";
 
 import { Chess } from "app/modules/chess/chess";
 
-describe("Retro mode", function() {
+describe("Retro mode", () => {
 
-	it("Cannot make capturing", function() {
+	it("Cannot make capturing", () => {
 		const chess = new Chess();
 		chess.init("8/8/3k4/8/8/3KR3/8/8 b - - 0 1");
 		expect(chess.retract({ from: "d3", to: "e3" })).to.be.false;
 		expect(chess.retract({ from: "d3", to: "d2" })).to.be.true;
 	});
 
-	it("Cannot check", function() {
+	it("Cannot check", () => {
 		const chess = new Chess();
 		chess.init("8/k7/8/3R4/8/4K3/8/8 b - - 0 1");
 		expect(chess.retract({ from: "d5", to: "e7" })).to.be.false;
@@ -19,7 +19,7 @@ describe("Retro mode", function() {
 		expect(chess.retract({ from: "d5", to: "h5" })).to.be.true;
 	});
 
-	it("The checking side must uncheck", function() {
+	it("The checking side must uncheck", () => {
 		const chess = new Chess();
 		chess.init("8/k2R4/8/8/8/4K3/8/8 b - - 0 1");
 		expect(chess.retract({ from: "e3", to: "d3" })).to.be.false;
@@ -27,7 +27,7 @@ describe("Retro mode", function() {
 		expect(chess.retract({ from: "d7", to: "d6" })).to.be.true;
 	});
 
-	it("Must retract pawn after en passant", function() {
+	it("Must retract pawn after en passant", () => {
 		const chess = new Chess();
 		chess.init("8/8/1k4P1/8/8/4K3/8/8 b - - 0 1");
 		expect(chess.retract({ from: "g6", to: "f5", uncapture: "c" })).to.be.true;
@@ -36,13 +36,13 @@ describe("Retro mode", function() {
 		expect(chess.retract({ from: "g5", to: "g7" }), "Must retract two step pawn move").to.be.true;
 	});
 
-	it("Cannot uncastle if the home square of the rook is occupied", function() {
+	it("Cannot uncastle if the home square of the rook is occupied", () => {
 		const chess = new Chess();
 		chess.init("8/2k5/8/8/8/8/8/N1KR4 b - - 0 1");
 		expect(chess.retract({ from: "c1", to: "e1" }), "Uncastling").to.be.false;
 	});
 
-	it("Cannot move the king or rook after uncastling", function() {
+	it("Cannot move the king or rook after uncastling", () => {
 		const chess = new Chess();
 		chess.init("8/8/3k4/8/8/8/R7/2KR4 b - - 0 1");
 		expect(chess.retract({ from: "c1", to: "e1" }), "Uncastling").to.be.true;

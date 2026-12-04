@@ -1,11 +1,11 @@
-import { expect } from "chai";
+import { describe, expect, it } from "@rstest/core";
 
 import { INIT_FORSYTH } from "app/meta/fen";
 import { parse } from "./utils";
 
-export default function() {
+describe("Popeye output parsing: Basics", () => {
 
-	it("Retracts move on solution branches", function() {
+	it("Retracts move on solution branches", () => {
 		const input = "stip #3";
 		const fen = "r3k3/ppp1p2p/Sb2p3/P1PP2Pp/4S3/7B/3PPRP1/4K2R";
 		const output = "Popeye wasm-32Bit v4.87 (512 MB)<br><br>   1.Rh1-f1 ! threat:<br>          2.Rf2-f8 +<br>              2...Ke8-d7<br>                  3.Bh3*e6 #<br>          2.Bh3*e6 threat:<br>                  3.Rf2-f8 #<br>      1...Bb6*a5<br>          2.Rf2-f8 +<br>              2...Ke8-d7<br>                  3.Bh3*e6 #<br>      1...Bb6*c5<br>          2.Rf2-f8 +<br>              2...Ke8-d7<br>                  3.Sa6*c5 #<br>                  3.Bh3*e6 #<br>      1...0-0-0<br>          2.Bh3*e6 +<br>              2...Rd8-d7<br>                  3.Rf2-f8 #<br>      1...Ke8-d7<br>          2.Bh3*e6 +<br>              2...Kd7-e8<br>                  3.Rf2-f8 #<br>              2...Kd7-d8<br>                  3.Rf2-f8 #<br><br><br>solution finished. Time = 0.078 s<br><br><br>";
@@ -16,7 +16,7 @@ export default function() {
 		expect(result[16]).to.equal("2kr4/ppp1p2p/Nb2p3/P1PP2Pp/4N3/7B/3PPRP1/4KR2");
 	});
 
-	it("En passant", function() {
+	it("En passant", () => {
 		/*
 		fors 3S1s2/K2b1Rs1/1Q6/p2k1q2/2p1pP2/2r1r3/3P4/3S4
 		stip #2
@@ -32,7 +32,7 @@ export default function() {
 		expect(result[4]).to.equal("3N1n2/K2b1Rn1/1Q6/p2k1q2/4pP2/2rpN3/8/8");
 	});
 
-	it("Proof games", function() {
+	it("Proof games", () => {
 		/*
 		fors rsbqkbsr/pppp1p1p/8/4p1p1/1PQP4/8/P1PSPPPP/2KR1BSR
 		stip dia6.0
@@ -49,7 +49,7 @@ export default function() {
 		expect(result[12]).to.equal("rnbqkbnr/pppp1p1p/8/4p1p1/1PQP4/8/P1PNPPPP/2KR1BNR");
 	});
 
-	it("Duplex castling, abbreviation", function() {
+	it("Duplex castling, abbreviation", () => {
 		/*
 		for 3bk2r/7p/8/4P3/8/B7/4K3/8
 		stip h#3
@@ -76,4 +76,4 @@ export default function() {
 		expect(result2.length).to.equal(14);
 		expect(result2[8]).to.equal("8/n7/8/1p6/3b4/4k3/N7/2KR4");
 	});
-}
+});

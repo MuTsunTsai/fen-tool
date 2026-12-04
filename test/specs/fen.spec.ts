@@ -1,17 +1,17 @@
-import { expect } from "chai";
+import { describe, expect, it } from "@rstest/core";
 
 import { inferDimension, makeForsyth, normalizeSpaceRepresentation, parseFEN } from "app/meta/fen";
 
-describe("FEN", function() {
+describe("FEN", () => {
 
-	describe("FEN Parsing", function() {
+	describe("FEN Parsing", () => {
 
-		it("Infers spacing systems", function() {
+		it("Infers spacing systems", () => {
 			const result = normalizeSpaceRepresentation("31Q12/211112/111113/2C5/1111211/11P113/1P*2n14/111113");
 			expect(result).to.equal("4Q3/8/8/2C5/8/2P5/1P*2n5/8");
 		});
 
-		it("Works with orthodox FEN", function() {
+		it("Works with orthodox FEN", () => {
 			const result = parseFEN("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR");
 			expect(result).to.eql([
 				"r", "n", "b", "q", "k", "b", "n", "r",
@@ -25,7 +25,7 @@ describe("FEN", function() {
 			]);
 		});
 
-		it("Accepts FEN without slashes", function() {
+		it("Accepts FEN without slashes", () => {
 			const result = parseFEN("rnbqkbnrpppppppp32PPPPPPPPRNBQKBNR");
 			expect(result).to.eql([
 				"r", "n", "b", "q", "k", "b", "n", "r",
@@ -39,7 +39,7 @@ describe("FEN", function() {
 			]);
 		});
 
-		it("Accepts incomplete rows", function() {
+		it("Accepts incomplete rows", () => {
 			const result = parseFEN("rnbqk/pppppppp/////PPPPPPPP");
 			expect(result).to.eql([
 				"r", "n", "b", "q", "k", "", "", "",
@@ -53,7 +53,7 @@ describe("FEN", function() {
 			]);
 		});
 
-		it("Works with FFEN", function() {
+		it("Works with FFEN", () => {
 			const result = parseFEN("rnbqkbnr/p2'👩🏽‍⚖️pppp/2'A5/5''122/3-*1p4/8/PPPPPPP1/2BQKBNR");
 			expect(result).to.eql([
 				"r", "n", "b", "q", "k", "b", "n", "r",
@@ -67,7 +67,7 @@ describe("FEN", function() {
 			]);
 		});
 
-		it("Can infer board dimension", function() {
+		it("Can infer board dimension", () => {
 			const fen = "4/4/4/4/4";
 			const board = inferDimension(fen)!;
 			expect(board.w).to.equal(4);
@@ -77,7 +77,7 @@ describe("FEN", function() {
 			expect(result.length).to.equal(20);
 		});
 
-		it("Works with YACPDB FEN", function() {
+		it("Works with YACPDB FEN", () => {
 			const result = parseFEN("rnbq(k1)bnr/pppp(!p)ppp/8/8/8/8/PPPPPPPP/RNBQKBNR");
 			expect(result).to.eql([
 				"r", "n", "b", "q", "(k1)", "b", "n", "r",
@@ -93,9 +93,9 @@ describe("FEN", function() {
 
 	});
 
-	describe("Make FEN", function() {
+	describe("Make FEN", () => {
 
-		it("Works in all cases", function() {
+		it("Works in all cases", () => {
 			const fen = makeForsyth([
 				"r", "n", "b", "q", "k", "b", "n", "r",
 				"p", "", "", "p", "p", "p", "p", "p",

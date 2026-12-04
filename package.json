@@ -18,7 +18,7 @@
 		"lint": "eslint src",
 		"preview": "rsbuild preview --port 3001 --open http://localhost:3001",
 		"start": "rsbuild dev",
-		"test": "mocha"
+		"test": "rstest"
 	},
 	"dependencies": {
 		"@fortawesome/fontawesome-free": "^7.2.0",
@@ -34,8 +34,7 @@
 	"devDependencies": {
 		"@aaroon/workbox-rspack-plugin": "^0.3.3",
 		"@eslint/js": "^10.0.1",
-		"@hyperse/ts-node": "^1.1.0",
-		"@mutsuntsai/eslint": "^1.4.1",
+		"@mutsuntsai/eslint": "^1.6.0",
 		"@mutsuntsai/rsbuild-plugin-vue-ssg": "^1.0.4",
 		"@mutsuntsai/rsbuild-utils": "^1.0.1",
 		"@playwright/test": "^1.58.2",
@@ -45,20 +44,18 @@
 		"@rsbuild/plugin-sass": "^1.5.1",
 		"@rsbuild/plugin-vue": "^1.2.7",
 		"@rsdoctor/rspack-plugin": "^1.5.5",
+		"@rstest/core": "^0.12.6",
 		"@stylistic/eslint-plugin": "^5.10.0",
 		"@types/bootstrap": "^5.2.10",
 		"@types/chai": "^5.2.3",
 		"@types/gtag.js": "^0.0.20",
 		"@types/gulp-concat": "^0.0.37",
 		"@types/gulp-load-plugins": "^0.0.37",
-		"@types/mocha": "^10.0.10",
 		"@types/node": "^25.5.0",
-		"chai": "^6.2.2",
 		"eslint": "^10.1.0",
 		"globals": "^17.4.0",
 		"gulp": "^5.0.1",
 		"gulp-fontawesome": "^1.1.0",
-		"mocha": "^11.7.5",
 		"postcss-preset-env": "^11.2.0",
 		"purgecss": "^8.0.0",
 		"typescript": "^5.9.3"

@@ -1,10 +1,12 @@
-import { expect } from "chai";
+import { describe, expect, it } from "@rstest/core";
 
-import { parse } from "./utils";
+import { parse, useCustomPieceMap } from "./utils";
 
-export default function() {
+useCustomPieceMap();
 
-	it("Rokagogo", function() {
+describe("Popeye output parsing: Fairy", () => {
+
+	it("Rokagogo", () => {
 		/*
 		fors 8/8/8/1S2P3/2B5/8/2k2P2/4K2R
 		stip #4
@@ -21,7 +23,7 @@ export default function() {
 		expect(result[4]).to.equal("8/8/8/1N6/2B5/4K3/2k1RP2/7R");
 	});
 
-	it("Take&Make, Circe", function() {
+	it("Take&Make, Circe", () => {
 		/*
 		fors 8/8/8/8/8/1SK5/8/7k
 		stip ser-h=8
@@ -37,7 +39,7 @@ export default function() {
 		expect(result[9]).to.equal("8/8/8/8/8/1K6/8/kN6");
 	});
 
-	it("CouscousCirce, Isardam", function() {
+	it("CouscousCirce, Isardam", () => {
 		/*
 		fors 8/3b2p1/1p6/1pb2s2/R2kr3/pP6/Ks5p/6B1
 		stip h#2
@@ -56,7 +58,7 @@ export default function() {
 		expect(result[9]).to.equal("8/3br3/1p6/1pb2n2/n2k2R1/pP2B3/K6p/7n");
 	});
 
-	it("Volage", function() {
+	it("Volage", () => {
 		/*
 		rema P1178572
 		fors 8/8/5Kp1/8/8/5k2/pp6/8
@@ -75,7 +77,7 @@ export default function() {
 		expect(result[3]).to.equal("8/8/5Kp1/8/8/5k2/8/4QB2");
 	});
 
-	it("Tibet", function() {
+	it("Tibet", () => {
 		/*
 		rema P1075867
 		fors 8/2P5/8/6K1/8/8/k3p3/8
@@ -93,7 +95,7 @@ export default function() {
 		expect(result[11]).to.equal("8/8/8/6K1/8/8/k1N5/1R6");
 	});
 
-	it("Swapping", function() {
+	it("Swapping", () => {
 		/*
 		rema P1067437
 		fors rsbQKbsr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RSBkqBSR
@@ -110,7 +112,7 @@ export default function() {
 		expect(result[9]).to.equal("rnbQKbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBkqBNR");
 	});
 
-	it("Masand, AntiSuperCirce", function() {
+	it("Masand, AntiSuperCirce", () => {
 		/*
 		rema P1255792
 		fors 6K1/3q4/2p4k/1R1r4/8/8/8/8
@@ -133,7 +135,7 @@ export default function() {
 		expect(result[13]).to.equal("2q3K1/8/4q2k/3R4/8/8/8/8");
 	});
 
-	it("KobulKing, Sentinels", function() {
+	it("KobulKing, Sentinels", () => {
 		/*
 		rema https://www.thehoppermagazine.com/SS110
 		fors 8/2k2p2/8/8/3K4/8/5s2/1b6
@@ -152,7 +154,7 @@ export default function() {
 		expect(result[11]).to.equal("8/2n2p2/5K2/4P3/3Pp3/8/5p2/1b6");
 	});
 
-	it("Breton", function() {
+	it("Breton", () => {
 		/*
 		rema P1364988
 		fors 1S2Q1q1/Pb1rs3/pb1p1Rp1/2pkp3/2s1r3/1P1K4/1pP5/7B
@@ -171,7 +173,7 @@ export default function() {
 		expect(result[12]).to.equal("bN2Q1q1/3rn3/pb1p1Rp1/2pkp3/2P1r3/1P1K4/1p6/7B");
 	});
 
-	it("Imitator", function() {
+	it("Imitator", () => {
 		/*
 		rema P1258141
 		fors 5k2/5P1S/5K2/8/8/7P/8/8
@@ -189,7 +191,7 @@ export default function() {
 		expect(result[6]).to.equal("5-ck1/8/5K2/6N-c/8/7P/8/8");
 	});
 
-	it("MirrorCirce", function() {
+	it("MirrorCirce", () => {
 		/*
 		rema P1178914
 		fors rsbqkbsr/pppppppp/8/8/8/8/6P1/8
@@ -208,7 +210,7 @@ export default function() {
 		expect(result[8]).to.equal("r1bqkbnr/pppppPp1/2n4p/1-c5-c/8/8/5-c2/8");
 	});
 
-	it("Grasshopper, Nightrider", function() {
+	it("Grasshopper, Nightrider", () => {
 		/*
 		rema P0500886
 		fors 8/1b3=p=p1/3p4/k7/2p5/p7/=n1=p3p1/1=g4K1
@@ -227,7 +229,7 @@ export default function() {
 		expect(result[9]).to.equal("1-*2q3-q2/1b6/3p1k2/5-b2/2p5/p7/-*2n5p1/5-*2qK1");
 	});
 
-	it("Kangaroo", function() {
+	it("Kangaroo", () => {
 		/*
 		rema P1088273
 		fors k7/1.ka6/1.ka6/2K5/8/8/8/8
@@ -244,7 +246,7 @@ export default function() {
 		expect(result[13]).to.equal("k*1q6/8/1K6/8/8/8/8/8");
 	});
 
-	it("AntiMarsCirce", function() {
+	it("AntiMarsCirce", () => {
 		/*
 		fors 1S1S4/5R2/8/2k2P2/8/4Rp1b/8/K2s4
 		stip #2
@@ -262,7 +264,7 @@ export default function() {
 		expect(result[16]).to.equal("1N1N4/5R2/8/2k2P2/8/4Rp1b/3K4/3n4");
 	});
 
-	it("MarsCirce", function() {
+	it("MarsCirce", () => {
 		/*
 		fors 3Q4/4R3/8/K7/1b6/ks6/1r6/SR6
 		stip h#2
@@ -281,7 +283,7 @@ export default function() {
 		expect(result[8]).to.equal("3r4/4n3/8/K7/1b6/kN6/8/1R6");
 	});
 
-	it("Series capture", function() {
+	it("Series capture", () => {
 		/*
 		fors 8/8/8/8/2K5/1psp4/p7/k7
 		stip =1
@@ -297,7 +299,7 @@ export default function() {
 		expect(result[1]).to.equal("8/8/8/8/8/8/p1K5/k7");
 	});
 
-	it("Series capture with promotion", function() {
+	it("Series capture with promotion", () => {
 		/*
 		fors k3b3/b1K2p2/6p1/7p/6p1/5p2/4P3/8
 		stip #1
@@ -313,7 +315,7 @@ export default function() {
 		expect(result[1]).to.equal("k7/b1K5/2B5/8/8/8/8/8");
 	});
 
-	it("Hurdle Color Change", function() {
+	it("Hurdle Color Change", () => {
 		/*
 		stip h#3
 		opt nowk
@@ -337,4 +339,4 @@ export default function() {
 		expect(result[20]).to.equal("3*2qk*3q2/4*1N1*3R1/8/8/8/8/8/8");
 	});
 
-}
+});

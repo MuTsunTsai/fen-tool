@@ -1,10 +1,10 @@
-import { expect } from "chai";
+import { describe, expect, it } from "@rstest/core";
 
 import { parse } from "./utils";
 
-export default function() {
+describe("Popeye output parsing: Twin", () => {
 
-	it("Twin add, neutral piece", function() {
+	it("Twin add, neutral piece", () => {
 		/*
 		rema P0534816
 		fors 8/5P2/8/8/8/8/5p2/k7
@@ -23,7 +23,7 @@ export default function() {
 		expect(result[6]).to.equal("8/5P2/8/8/8/8/8/k4-n2");
 	});
 
-	it("All twin commands", function() {
+	it("All twin commands", () => {
 		/*
 		fors 8/8/8/8/1k6/8/1K2R3/8
 		stip ~1
@@ -52,7 +52,7 @@ export default function() {
 		expect(result[14]).to.equal("8/8/8/8/1k6/4R3/1K6/8");
 	});
 
-	it("Twin stipulation", function() {
+	it("Twin stipulation", () => {
 		/*
 		rema P1072567
 		fors 8/8/6S1/8/6pp/6k1/4K1B1/7R
@@ -70,7 +70,7 @@ export default function() {
 		expect(result[6]).to.equal("8/8/6N1/8/6pp/6k1/6B1/5RK1");
 	});
 
-	it("PG & non-PG twins", function() {
+	it("PG & non-PG twins", () => {
 		/*
 		rema P1347104
 		fors rsbqkbsr/ppppppp1/8/8/8/8/PPPP1PPP/RSB1KBSR
@@ -86,4 +86,4 @@ export default function() {
 
 		expect(result[9]).to.equal("rnbqkbnr/ppppppp1/8/8/8/8/PPPP1PPP/RNB1KBNR");
 	});
-}
+});
