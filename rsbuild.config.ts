@@ -20,7 +20,8 @@ export default defineConfig({
 	},
 	resolve: {
 		alias: {
-			// This is needed, otherwise umd will be used, causing vue compiler to be bundled.
+			// This is needed, otherwise umd will be used,
+			// causing vue compiler to be bundled.
 			"vue-slicksort$": "./node_modules/vue-slicksort/dist/vue-slicksort.esm.js",
 		},
 	},
@@ -127,7 +128,8 @@ export default defineConfig({
 			jsdom(global) {
 				global.matchMedia = () => ({ matches: false });
 				global.HTMLCanvasElement.prototype.getContext = () => ({});
-				global.addEventListener = global.window.addEventListener.bind(globalThis.window);
+				global.addEventListener =
+					global.window.addEventListener.bind(globalThis.window);
 				global.__VUE_OPTIONS_API__ = true; // Slicksort needs this
 				global.__VUE_PROD_DEVTOOLS__ = false;
 			},
@@ -135,7 +137,12 @@ export default defineConfig({
 		pluginSass({
 			sassLoaderOptions: {
 				sassOptions: {
-					silenceDeprecations: ["mixed-decls", "color-functions", "import", "global-builtin"],
+					silenceDeprecations: [
+						"color-functions",
+						"import",
+						"global-builtin",
+						"if-function",
+					],
 				},
 			},
 		}),
@@ -150,17 +157,21 @@ export default defineConfig({
 	],
 	tools: {
 		bundlerChain: (chain, { CHAIN_ID }) => {
+			// Since Rsbuild 2, Sass loaders live in the rule's oneOf branches;
+			// "sass" is the main branch created by @rsbuild/plugin-sass.
 			chain.module.rule(CHAIN_ID.RULE.SASS)
+				.oneOf("sass")
 				.use("bootstrap-loader")
 				.after(CHAIN_ID.USE.CSS)
 				.loader("./lib/bootstrap/loader.mjs");
 		},
 		postcss: (_, { addPlugins }) => {
 			/**
-			 * For the moment, although LightingCSS claims to handle vendor prefixes,
-			 * the functionality seems less complete than postcssPresetEnv.
-			 * For example, `-webkit-text-decoration` is not handled by LightingCSS
-			 * (see https://caniuse.com/text-decoration).
+			 * For the moment, although LightingCSS claims to handle vendor
+			 * prefixes, the functionality seems less complete than
+			 * postcssPresetEnv.
+			 * For example, `-webkit-text-decoration` is not handled by
+			 * LightingCSS (see https://caniuse.com/text-decoration).
 			 */
 			addPlugins(postcssPresetEnv());
 		},
