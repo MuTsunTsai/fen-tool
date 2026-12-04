@@ -62,7 +62,7 @@ Za sdílení poznatků o Popeye děkujeme: [Dmitri Turevski](https://github.com/
 ### Stockfish
 
 Tento nástroj integruje [Stockfish.js](https://github.com/nmrugg/stockfish.js)
-založený na nejnovější verzi (v16) enginu [Stockfish](https://github.com/official-stockfish/Stockfish),
+založený na nejnovější verzi (v19) enginu [Stockfish](https://github.com/official-stockfish/Stockfish),
 jednoho z nejsilnějších enginů pro ortodoxní šach. Kvůli velikosti modelu
 se moduly Stockfish při první návštěvě nestahují předem,
 ale po stažení zůstanou trvale uloženy v mezipaměti.

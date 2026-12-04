@@ -1,3 +1,4 @@
+/* global __STOCKFISH_SIZES__ -- defined in rsbuild.config.ts */
 import { clone } from "app/meta/clone";
 import { env } from "app/meta/env";
 import { SQ } from "app/meta/popeye/base";
@@ -7,6 +8,8 @@ import { importGame, loadChessModule } from "./play/play";
 import { alert } from "app/meta/dialogs";
 import { t } from "app/i18n";
 import { StockfishRunning, StockfishStatus } from "app/meta/enum";
+import { STOCKFISH_PATH, getStockfishFiles } from "app/meta/stockfish";
+import { ensureControlled } from "./isolation";
 
 /**
  * Minimal amount of memory required to run Stockfish.
@@ -19,6 +22,7 @@ const HTTP_SUCCESS = 200;
 const INFO_OFFSET = 5;
 const CONCURRENCY_SAVING = 4;
 const DRAW_THRESHOLD = 1;
+const MB = 1048576;
 
 onSession(() => {
 	if(state.stockfish.lines.length) {
@@ -31,6 +35,11 @@ onSession(() => {
 			state.stockfish.lines = lines;
 			state.stockfish.header = header;
 		});
+	}
+	if(sessionStorage.getItem(DOWNLOAD_KEY)) {
+		sessionStorage.removeItem(DOWNLOAD_KEY);
+		const { status: current } = status.stockfish;
+		if(current == StockfishStatus.notDownloaded) Stockfish.download();
 	}
 });
 
@@ -53,24 +62,20 @@ window.cmd = cmd; // For dev purpose
 
 const regMove = `(${SQ})(${SQ})([qrbn]?)`;
 
-const path = "modules/stockfish/";
-const suffix = env.thread ? "" : "-single";
+/** Files of the engine to use in the current environment. */
+const files = getStockfishFiles(env.thread);
 
-// We can't really tell if SharedArrayBuffer is enabled on first launch,
-// so we download all files anyway.
-const files = [
-	`${path}stockfish-nnue-16.js#stockfish-nnue-16.wasm,worker`,
-	`${path}stockfish-nnue-16.wasm`,
-	`${path}stockfish-nnue-16-single.js#stockfish-nnue-16-single.wasm,worker`,
-	`${path}stockfish-nnue-16-single.wasm`,
-	`${path}nn-5af11540bbfe.nnue`,
-];
+/**
+ * Session flag for resuming the download after reloading,
+ * see {@link Stockfish.download}.
+ */
+const DOWNLOAD_KEY = "fen-tool:stockfish-download";
 
 function init(memory) {
 	if(stockfish) return Promise.resolve();
 	return new Promise((resolve, reject) => {
 		status.stockfish.running = StockfishRunning.starting;
-		stockfish = new Worker(`${path}stockfish-nnue-16${suffix}.js#stockfish-nnue-16${suffix}.wasm`);
+		stockfish = new Worker(STOCKFISH_PATH + files[0]);
 		stockfish.onmessage = e => {
 			const msg = e.data;
 			console.info(msg);
@@ -88,7 +93,6 @@ function init(memory) {
 		};
 
 		cmd("uci");
-		cmd("setoption name Use NNUE value true");
 		if(env.thread) {
 			cmd("setoption name Threads value " + Math.max(2, navigator.hardwareConcurrency - CONCURRENCY_SAVING));
 		}
@@ -190,10 +194,29 @@ function findBest() {
 	}
 }
 
-async function tryFetch(file) {
+/**
+ * Downloads a file (so that it gets cached),
+ * reporting the number of bytes received so far.
+ */
+async function tryFetch(file, onProgress) {
 	const response = await fetch(file);
-	if(response.status != HTTP_SUCCESS) throw new Error();
+	if(response.status != HTTP_SUCCESS || !response.body) throw new Error();
+	const reader = response.body.getReader();
+	let received = 0;
+	for(;;) {
+		// eslint-disable-next-line no-await-in-loop -- read in order
+		const { done, value } = await reader.read();
+		if(done) break;
+		received += value.byteLength;
+		onProgress(received);
+	}
 }
+
+const downloadSize = files
+	.reduce((sum, file) => sum + __STOCKFISH_SIZES__[file], 0);
+
+/** The download size in MB, for display. */
+export const STOCKFISH_DOWNLOAD_SIZE = Math.round(downloadSize / MB) + "MB";
 
 async function tryInitMemory(ready, memory) {
 	try {
@@ -214,20 +237,35 @@ export const Stockfish = {
 	async download() {
 		gtag("event", "fen_stockfish_download");
 		status.stockfish.status = StockfishStatus.downloading;
-		if(isHttps && "serviceWorker" in navigator) {
-			// First we wait for service worker to finish installing.
-			// Otherwise caching won't work.
-			await navigator.serviceWorker.ready;
-		}
+		// The service worker must be ready, otherwise caching won't work.
+		// Also, we can't tell which engine to download
+		// until the page is controlled by it.
+		// In that case, reload and resume the download.
+		const ready = await ensureControlled(
+			() => sessionStorage.setItem(DOWNLOAD_KEY, "1")
+		);
+		if(!ready) return;
+		const received = files.map(() => 0);
+		status.stockfish.progress = 0;
+		const update = () => {
+			const total = received.reduce((sum, bytes) => sum + bytes, 0);
+			status.stockfish.progress = Math.min(1, total / downloadSize);
+		};
 		try {
-			await Promise.all(files.map(file => tryFetch(file)));
+			await Promise.all(files.map((file, i) => {
+				const url = STOCKFISH_PATH + file;
+				return tryFetch(url, bytes => {
+					received[i] = bytes;
+					update();
+				});
+			}));
 		} catch {
 			alert(t("stockfish.downloadFailed"));
 			status.stockfish.status = StockfishStatus.notDownloaded;
 			return;
 		}
-		store.Stockfish.downloaded = true;
-		status.stockfish.status = StockfishStatus.needReload;
+		store.Stockfish.downloaded = files[0];
+		status.stockfish.status = StockfishStatus.ready;
 	},
 	async analyze() {
 		try {

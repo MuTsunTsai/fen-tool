@@ -62,7 +62,7 @@ Popeye hakkındaki bilgi birikimini paylaştığı için [Dmitri Turevski](https
 ### Stockfish
 
 Bu araç, en güçlü ortodoks satranç motorlarından biri olan [Stockfish](https://github.com/official-stockfish/Stockfish)'in
-en son sürümüne (v16) dayanan [Stockfish.js](https://github.com/nmrugg/stockfish.js)'i entegre eder.
+en son sürümüne (v19) dayanan [Stockfish.js](https://github.com/nmrugg/stockfish.js)'i entegre eder.
 Model boyutu nedeniyle
 Stockfish modülleri ilk ziyarette önceden indirilmez,
 ancak bir kez indirildikten sonra kalıcı olarak önbelleğe alınır.

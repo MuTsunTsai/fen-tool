@@ -62,7 +62,7 @@ FEN Tool также можно установить на устройство к
 ### Stockfish
 
 Инструмент интегрирует [Stockfish.js](https://github.com/nmrugg/stockfish.js),
-основанный на последней версии (v16) [Stockfish](https://github.com/official-stockfish/Stockfish) —
+основанный на последней версии (v19) [Stockfish](https://github.com/official-stockfish/Stockfish) —
 одного из сильнейших движков для ортодоксальных шахмат. Из-за размера модели
 модули Stockfish не загружаются заранее при первом посещении,
 но после загрузки они кэшируются навсегда.

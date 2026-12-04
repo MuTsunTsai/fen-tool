@@ -62,7 +62,7 @@ Gracias a [Dmitri Turevski](https://github.com/dturevski) por compartir sus cono
 ### Stockfish
 
 Esta herramienta integra [Stockfish.js](https://github.com/nmrugg/stockfish.js),
-basado en la versión más reciente (v16) de [Stockfish](https://github.com/official-stockfish/Stockfish),
+basado en la versión más reciente (v19) de [Stockfish](https://github.com/official-stockfish/Stockfish),
 uno de los motores de ajedrez ortodoxo más fuertes. Debido al tamaño de su modelo,
 los módulos de Stockfish no se descargan de antemano en la primera visita,
 pero una vez descargados quedan en caché de forma permanente.

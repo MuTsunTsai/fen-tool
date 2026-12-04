@@ -62,7 +62,7 @@ Dank an [Dmitri Turevski](https://github.com/dturevski) für seine Einblicke in 
 ### Stockfish
 
 Dieses Tool integriert [Stockfish.js](https://github.com/nmrugg/stockfish.js),
-basierend auf der neuesten Version (v16) von [Stockfish](https://github.com/official-stockfish/Stockfish),
+basierend auf der neuesten Version (v19) von [Stockfish](https://github.com/official-stockfish/Stockfish),
 einer der stärksten Engines für orthodoxes Schach. Aufgrund der Modellgröße
 werden die Stockfish-Module beim ersten Besuch nicht vorab heruntergeladen;
 einmal heruntergeladen, bleiben sie jedoch dauerhaft im Cache.

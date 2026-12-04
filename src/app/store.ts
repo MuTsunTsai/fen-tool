@@ -7,6 +7,7 @@ import { deepAssign } from "./meta/clone";
 import { defaultCustomMap, pieceMap } from "./meta/popeye/base";
 import { BOARD_SIZE, TEMPLATE_SIZE } from "./meta/constants";
 import { StockfishRunning, StockfishStatus } from "./meta/enum";
+import { getStockfishFiles } from "./meta/stockfish";
 import { DEFAULT_BBS_OPTIONS } from "./modules/ptt/options";
 import { DEFAULT_PLAY_OPTIONS, DEFAULT_PLAY_STATE } from "./tools/play/data";
 
@@ -25,7 +26,12 @@ const settings = {
 	PLAY: DEFAULT_PLAY_OPTIONS,
 	Stockfish: {
 		study: false,
-		downloaded: false,
+		/**
+		 * The downloaded Stockfish engine (e.g. `stockfish-19.js`),
+		 * or an empty string.
+		 * Versions before 19 saved `true` here, which requires a new download.
+		 */
+		downloaded: "" as string | boolean,
 		depth: 50,
 		lines: 3,
 	},
@@ -61,6 +67,8 @@ export const status = reactive({
 	stockfish: {
 		status: StockfishStatus.notDownloaded,
 		running: StockfishRunning.stop,
+		/** Download progress, from 0 to 1. */
+		progress: 0,
 	},
 	syzygy: {
 		running: false,
@@ -198,7 +206,8 @@ export function initSession(): void {
 		deepAssign(state, savedState);
 	}
 
-	status.stockfish.status = store.Stockfish.downloaded ?
+	const engine = getStockfishFiles(env.thread)[0];
+	status.stockfish.status = store.Stockfish.downloaded === engine ?
 		StockfishStatus.ready : StockfishStatus.notDownloaded;
 
 	for(const action of onSessionLoad) action();

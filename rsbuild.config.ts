@@ -1,4 +1,6 @@
 
+import { readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { defineConfig } from "@rsbuild/core";
 import { pluginVue } from "@rsbuild/plugin-vue";
 import { pluginVueSSG } from "@mutsuntsai/rsbuild-plugin-vue-ssg";
@@ -14,6 +16,13 @@ import { createI18n } from "vue-i18n";
 import en from "./src/locale/en.json";
 
 const isProduction = process.env.NODE_ENV === "production";
+
+const STOCKFISH_DIR = "lib/stockfish";
+
+/** Sizes (in bytes) of the Stockfish files, for the download progress. */
+const stockfishSizes = Object.fromEntries(readdirSync(STOCKFISH_DIR)
+	.filter(file => !file.endsWith(".md"))
+	.map(file => [file, statSync(join(STOCKFISH_DIR, file)).size]));
 const useRsdoctor = false;
 const inspectBuild = false;
 
@@ -56,6 +65,7 @@ export default defineConfig({
 			__VUE_I18N_FULL_INSTALL__: true,
 			__VUE_I18N_LEGACY_API__: false,
 			__INTLIFY_PROD_DEVTOOLS__: false,
+			__STOCKFISH_SIZES__: JSON.stringify(stockfishSizes),
 		},
 		tsconfigPath: "./src/app/tsconfig.json",
 	},
@@ -124,7 +134,7 @@ export default defineConfig({
 			},
 		},
 		copy: [
-			{ from: "lib/stockfish", to: "modules/stockfish", globOptions: { ignore: ["**/*.md"] } },
+			{ from: STOCKFISH_DIR, to: "modules/stockfish", globOptions: { ignore: ["**/*.md"] } },
 			{ from: "src/public/manifest.json", to: "." },
 			{ from: "x*/*.png", to: "assets", context: "src/public/assets" },
 			// Only precache the two most common resolution; see https://tinyurl.com/7rxv5f97
@@ -171,6 +181,8 @@ export default defineConfig({
 		}),
 		pluginCheckSyntax({
 			ecmaVersion: 2019,
+			// Stockfish requires modern browsers anyway
+			exclude: [/[\\/]stockfish[\\/]/],
 		}),
 		pluginAssetsRetry({
 			addQuery: true,

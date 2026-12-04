@@ -62,7 +62,7 @@ Agradecemos a [Dmitri Turevski](https://github.com/dturevski) por partilhar os s
 ### Stockfish
 
 Esta ferramenta integra o [Stockfish.js](https://github.com/nmrugg/stockfish.js),
-baseado na versão mais recente (v16) do [Stockfish](https://github.com/official-stockfish/Stockfish),
+baseado na versão mais recente (v19) do [Stockfish](https://github.com/official-stockfish/Stockfish),
 um dos motores de xadrez ortodoxo mais fortes. Devido ao tamanho do seu modelo,
 os módulos do Stockfish não são transferidos antecipadamente na primeira visita,
 mas, uma vez transferidos, ficam guardados em cache de forma permanente.

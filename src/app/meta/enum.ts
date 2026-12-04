@@ -1,8 +1,7 @@
 export enum StockfishStatus {
 	notDownloaded = 0,
 	downloading = 1,
-	needReload = 2,
-	ready = 3,
+	ready = 2,
 }
 
 export enum StockfishRunning {

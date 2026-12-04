@@ -49,7 +49,7 @@ Popeye に関する知見を共有してくださった [Dmitri Turevski](https:
 
 ### Stockfish
 
-このツールには、最強クラスの通常チェスエンジンの一つである [Stockfish](https://github.com/official-stockfish/Stockfish) の最新バージョン（v16）をベースにした [Stockfish.js](https://github.com/nmrugg/stockfish.js) が組み込まれています。モデルのサイズが大きいため、Stockfish モジュールは初回アクセス時には事前にダウンロードされませんが、一度ダウンロードすればその後はずっとキャッシュされます。
+このツールには、最強クラスの通常チェスエンジンの一つである [Stockfish](https://github.com/official-stockfish/Stockfish) の最新バージョン（v19）をベースにした [Stockfish.js](https://github.com/nmrugg/stockfish.js) が組み込まれています。モデルのサイズが大きいため、Stockfish モジュールは初回アクセス時には事前にダウンロードされませんが、一度ダウンロードすればその後はずっとキャッシュされます。
 
 「スタディモード」を有効にすると、局面をスタディとして扱い、最善の防御に対する最長の唯一解の手順を探します。
 

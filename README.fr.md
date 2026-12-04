@@ -62,7 +62,7 @@ Merci à [Dmitri Turevski](https://github.com/dturevski) d’avoir partagé ses 
 ### Stockfish
 
 Cet outil intègre [Stockfish.js](https://github.com/nmrugg/stockfish.js),
-basé sur la dernière version (v16) de [Stockfish](https://github.com/official-stockfish/Stockfish),
+basé sur la dernière version (v19) de [Stockfish](https://github.com/official-stockfish/Stockfish),
 l’un des moteurs d’échecs orthodoxes les plus forts. En raison de la taille de son modèle,
 les modules Stockfish ne sont pas téléchargés d’avance lors de la première visite,
 mais une fois téléchargés, ils restent définitivement en cache.

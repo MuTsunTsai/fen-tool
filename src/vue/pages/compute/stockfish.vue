@@ -1,6 +1,6 @@
 <template>
 	<div v-show="state.compute == 'sf'">
-		<div v-if="status.stockfish.status < StockfishStatus.needReload">
+		<div v-if="status.stockfish.status < StockfishStatus.ready">
 			<div class="mb-3">{{ $t("stockfish.needDownload") }}</div>
 			<button
 				v-if="status.stockfish.status == StockfishStatus.notDownloaded"
@@ -8,7 +8,7 @@
 				class="btn btn-primary"
 				@click="Stockfish.download"
 			>
-				<i class="fa-solid fa-download"/>&ensp;{{ $t("stockfish.download", ["39.5MB"]) }}
+				<i class="fa-solid fa-download"/>&ensp;{{ $t("stockfish.download", [STOCKFISH_DOWNLOAD_SIZE]) }}
 			</button>
 			<button
 				v-else
@@ -18,12 +18,17 @@
 			>
 				<i class="fa-solid fa-download"/>&ensp;{{ $t("stockfish.downloading") }}&ensp;<i class="fa-solid fa-spinner fa-spin"/>
 			</button>
-		</div>
-		<div v-else-if="status.stockfish.status == StockfishStatus.needReload">
-			<div class="mb-3">{{ $t("stockfish.complete") }}</div>
-			<button type="button" class="btn btn-primary" onclick="location.reload()">
-				<i class="fa-solid fa-rotate-right"/>&ensp;{{ $t("stockfish.restart") }}
-			</button>
+			<div
+				v-if="status.stockfish.status == StockfishStatus.downloading"
+				class="progress mt-3"
+				role="progressbar"
+				:aria-label="$t('stockfish.downloading')"
+				aria-valuemin="0"
+				aria-valuemax="100"
+				:aria-valuenow="percentage"
+			>
+				<div class="progress-bar" :style="{ width: percentage + '%' }">{{ percentage }}%</div>
+			</div>
 		</div>
 		<div v-else>
 			<div v-if="status.stockfish.running < StockfishRunning.running" class="row align-items-baseline">
@@ -114,15 +119,19 @@
 </template>
 
 <script setup lang="ts">
+	import { computed } from "vue";
 	import { useI18n } from "vue-i18n";
 
 	import { store, state, status } from "app/store";
 	import { StockfishStatus, StockfishRunning } from "app/meta/enum";
-	import { Stockfish } from "app/tools/stockfish";
+	import { Stockfish, STOCKFISH_DOWNLOAD_SIZE } from "app/tools/stockfish";
 	import Checkbox from "@/components/checkbox.vue";
 	import InputNumber from "@/components/inputNumber.vue";
 
 	const { t } = useI18n();
+
+	const PERCENT = 100;
+	const percentage = computed(() => Math.floor(status.stockfish.progress * PERCENT));
 
 	function mateText(): string {
 		const [side, n] = state.stockfish.mate as unknown as [string, number];

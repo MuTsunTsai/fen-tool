@@ -62,7 +62,7 @@ Thanks to [Dmitri Turevski](https://github.com/dturevski) for sharing his insigh
 ### Stockfish
 
 This tool integrates [Stockfish.js](https://github.com/nmrugg/stockfish.js)
-based on the latest version (v16) of [Stockfish](https://github.com/official-stockfish/Stockfish),
+based on the latest version (v19) of [Stockfish](https://github.com/official-stockfish/Stockfish),
 one of the strongest orthodox chess engines. Due to its model size,
 Stockfish modules are not pre-downloaded upon first visit,
 but once it's downloaded it will be cached for good.

@@ -2,6 +2,8 @@ import * as precaching from "workbox-precaching";
 import * as routing from "workbox-routing";
 import * as strategies from "workbox-strategies";
 
+import { STOCKFISH_FILES, STOCKFISH_PATH } from "../app/meta/stockfish";
+
 const HTTP_SEE_OTHER = 303;
 
 self.__WB_DISABLE_DEV_LOGS = true;
@@ -49,6 +51,16 @@ const precacheRoute = new precaching.PrecacheRoute(precacheController, {
 	cleanURLs: false,
 });
 routing.registerRoute(precacheRoute);
+
+// Stockfish files are huge and versioned by their names,
+// so there's no need to revalidate them on every use.
+routing.registerRoute(
+	({ url }) => url.pathname.includes("/" + STOCKFISH_PATH),
+	new strategies.CacheFirst({
+		cacheName: CACHE_MODULES,
+		plugins: [headersPlugin],
+	})
+);
 
 // Since URL.createObjectURL doesn't work with service worker,
 // we need to implement our own image store and route.
@@ -139,7 +151,26 @@ async function migrateCaches() {
 	]);
 }
 
+/**
+ * Removes Stockfish files of older versions, as each version takes
+ * a few hundred MB. Files of the current version are kept,
+ * whether they have been downloaded or not.
+ */
+async function cleanUpStockfish() {
+	if(!await caches.has(CACHE_MODULES)) return;
+	const cache = await caches.open(CACHE_MODULES);
+	const requests = await cache.keys();
+	await Promise.all(requests.map(request => {
+		const { pathname } = new URL(request.url);
+		const index = pathname.lastIndexOf("/" + STOCKFISH_PATH);
+		if(index < 0) return undefined;
+		const file = pathname.slice(index + STOCKFISH_PATH.length + 1);
+		if(STOCKFISH_FILES.includes(file)) return undefined;
+		return cache.delete(request);
+	}));
+}
+
 self.addEventListener("activate", event => {
 	precacheController.activate(event);
-	event.waitUntil(migrateCaches());
+	event.waitUntil(migrateCaches().then(cleanUpStockfish));
 });

@@ -62,7 +62,7 @@ Podziękowania dla [Dmitri Turevski](https://github.com/dturevski) za podzieleni
 ### Stockfish
 
 Narzędzie integruje [Stockfish.js](https://github.com/nmrugg/stockfish.js),
-oparty na najnowszej wersji (v16) [Stockfish](https://github.com/official-stockfish/Stockfish),
+oparty na najnowszej wersji (v19) [Stockfish](https://github.com/official-stockfish/Stockfish),
 jednego z najsilniejszych silników szachów ortodoksyjnych. Ze względu na rozmiar modelu
 moduły Stockfish nie są pobierane z góry przy pierwszej wizycie,
 ale po pobraniu zostają na stałe zapisane w pamięci podręcznej.
