@@ -9,9 +9,14 @@ import { getPopeyeFEN } from "../popeye/popeye";
 
 import type { ProjectEntry } from "./entry";
 import type * as Olive from "../popeye/olive";
+import type * as Pgn from "./pgn";
 
 function getOlive(): Promise<typeof Olive> {
 	return import("../popeye/olive");
+}
+
+function getPgn(): Promise<typeof Pgn> {
+	return import("./pgn");
 }
 
 function parseFenToolFormat(content: string): ProjectEntry[] | null {
@@ -60,9 +65,14 @@ export const Project = {
 	},
 	async open(file: File) {
 		const content = await readFile(file);
-		const olive = await getOlive();
+		const [olive, pgn] = await Promise.all([getOlive(), getPgn()]);
 		for(const parser of [
-			parseFenToolFormat, olive.parseOliveFormat, parseTextFormat,
+			parseFenToolFormat,
+			// PGN must come before the text format,
+			// which would only pick up the FEN tags.
+			pgn.parsePgnFormat,
+			olive.parseOliveFormat,
+			parseTextFormat,
 		]) {
 			const project = parser(content);
 			if(project) {

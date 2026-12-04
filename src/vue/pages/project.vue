@@ -4,7 +4,7 @@
 			id="project_file"
 			type="file"
 			class="d-none"
-			accept=".fentool,.olv,.yml,.yaml"
+			accept=".fentool,.olv,.yml,.yaml,.pgn"
 			@change="open($event.target)"
 		>
 		<div class="btn-gap">
@@ -109,9 +109,9 @@
 				state.popeye.output = state.popeye.intOutput;
 			}
 		}
-		if(env.isTouch) {
-			document.body.scrollTo({ behavior: "smooth", top: 0 });
-		}
+		// Projects could contain lots of positions (e.g. from PGN files),
+		// so scroll back to the board.
+		document.body.scrollTo({ behavior: "smooth", top: 0 });
 	}
 
 	function open(target: EventTarget | null): void {
