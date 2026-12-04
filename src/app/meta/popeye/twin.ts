@@ -27,8 +27,10 @@ const TW_SHIFT = new RegExp(`^shift(${SQ})==&gt;(${SQ})$`);
 const TW_ROTATE = /^rotate(90|180|270)$/;
 
 function processTwinCommand(board: Board, command: string): void {
-	for(const process of [processMove, processExchange, processAddRemove,
-		processMirror, processShift, processSubstitute, processRotate, processPolish]) {
+	for(const process of [
+		processMove, processExchange, processAddRemove, processMirror,
+		processShift, processSubstitute, processRotate, processPolish,
+	]) {
 		if(process(command, board)) return;
 	}
 }

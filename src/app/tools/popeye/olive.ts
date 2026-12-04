@@ -44,7 +44,8 @@ export function parseOliveFormat(content: string): ProjectEntry[] | null {
 			};
 			if(json.solution) {
 				let sol = json.solution.trim();
-				// Some samples have the solution wrapped in quotes for unknown reasons
+				// Some samples have the solution wrapped in quotes
+				// for unknown reasons
 				if(sol.startsWith("\"") && sol.endsWith("\"")) sol = sol.slice(1, -1);
 				entry.solution = sol;
 			}
@@ -57,7 +58,9 @@ export function parseOliveFormat(content: string): ProjectEntry[] | null {
 	}
 }
 
-function parseOptionCondition(items?: string[]): { options: string[], conditions: string[] } {
+function parseOptionCondition(
+	items?: string[]
+): { options: string[], conditions: string[] } {
 	const options: string[] = ["Variation"];
 	const conditions: string[] = [];
 	if(items) {

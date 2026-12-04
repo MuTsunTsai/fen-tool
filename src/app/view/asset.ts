@@ -10,7 +10,9 @@ const ctx = assets.getContext("2d")!;
 const imgs = new Map<string, CanvasImageSource>();
 
 /** One must call this function after {@link loadAsset} or {@link setAsset}. */
-export function getAsset(options: BoardOptions, dpr: number): CanvasImageSource {
+export function getAsset(
+	options: BoardOptions, dpr: number
+): CanvasImageSource {
 	const key = options.set + options.size * dpr;
 	return imgs.get(key)!;
 }
@@ -20,12 +22,16 @@ export function hasAsset(set: string, size: number, dpr: number): boolean {
 	return imgs.has(key);
 }
 
-export function setAsset(set: string, size: number, dpr: number, asset: CanvasImageSource): void {
+export function setAsset(
+	set: string, size: number, dpr: number, asset: CanvasImageSource
+): void {
 	const key = set + size * dpr;
 	imgs.set(key, asset);
 }
 
-export async function loadAsset(path: string, options: BoardOptions, dpr: number): Promise<CanvasImageSource> {
+export async function loadAsset(
+	path: string, options: BoardOptions, dpr: number
+): Promise<CanvasImageSource> {
 	const key = options.set + options.size * dpr;
 	if(imgs.has(key)) return imgs.get(key)!;
 	const url = await load(path, options, dpr);
@@ -34,7 +40,9 @@ export async function loadAsset(path: string, options: BoardOptions, dpr: number
 	return img;
 }
 
-async function load(path: string, options: BoardOptions, dpr: number): Promise<string> {
+async function load(
+	path: string, options: BoardOptions, dpr: number
+): Promise<string> {
 	const { set, size } = options;
 	path += "/x" + dpr;
 	const [pieces, symbols] = await Promise.all([

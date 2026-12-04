@@ -1,8 +1,15 @@
 <template>
 	<span class="me-3">{{ label }}</span>
-	<div v-for="(t, i) in text" class="form-check d-inline-block me-3" :key="i">
-		<input class="form-check-input" type="radio" :checked="checked(i)" :disabled="disabled" @change="set(i)" :name="id"
-			:id="id + '_' + i">
+	<div v-for="(t, i) in text" :key="i" class="form-check d-inline-block me-3">
+		<input
+			:id="id + '_' + i"
+			class="form-check-input"
+			type="radio"
+			:checked="checked(i)"
+			:disabled="disabled"
+			:name="id"
+			@change="set(i)"
+		>
 		<label class="form-check-label" :for="id + '_' + i" v-text="t"/>
 	</div>
 </template>

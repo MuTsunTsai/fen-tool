@@ -5,6 +5,7 @@
 		"module": "ESNext",
 		"noEmit": true,
 		"strict": true,
+		"resolveJsonModule": true,
 		"target": "ESNext",
 		"skipLibCheck": true,
 		"types": [
@@ -16,6 +17,9 @@
 			],
 			"@/*": [
 				"../vue/*"
+			],
+			"locale/*": [
+				"../locale/*"
 			]
 		}
 	},

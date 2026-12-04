@@ -1,5 +1,5 @@
 <template>
-	<section :class="{ show: state.tab == 4 }" v-if="status.envReady && env.isTaiwan">
+	<section v-if="status.envReady && env.isTaiwan" :class="{ show: state.tab == 4 }">
 		<div class="row gx-3">
 			<div class="col flex-grow-1 mb-3" style="flex-basis: max-content;">
 				<Checkbox v-model="store.BBS.Id">Include database Id</Checkbox>

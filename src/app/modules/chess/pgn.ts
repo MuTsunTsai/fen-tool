@@ -32,7 +32,10 @@ export function parseMoves(text: string): string[] {
 				i++; // ignore next token
 			}
 		} else if(token == "...") {
-			if(moves.length > 0 && (isNum(tokens[i - 1]) || isNum(tokens[i + 1]))) {
+			if(
+				moves.length > 0 &&
+				(isNum(tokens[i - 1]) || isNum(tokens[i + 1]))
+			) {
 				moves.push(token);
 				roundCount++;
 			}

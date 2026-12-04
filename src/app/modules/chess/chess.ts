@@ -95,7 +95,9 @@ export class Chess extends ChessBase {
 		if(!move) return false;
 
 		// Update state of self
-		if(this.state.moveNumber >= 0) move.before = manipulateFEN(move.before, bumpMove);
+		if(this.state.moveNumber >= 0) {
+			move.before = manipulateFEN(move.before, bumpMove);
+		}
 		this.load(move.before);
 		const state = this.state;
 		state.history.length = state.moveNumber + 1;
@@ -178,7 +180,9 @@ export class Chess extends ChessBase {
 	}
 
 	copyGame(options?: Partial<PlayOption>, header?: Move[]): string {
-		const game = header ? header.concat(this.state.history) : this.state.history;
+		const game = header ?
+			header.concat(this.state.history) :
+			this.state.history;
 		return formatGame(game, options);
 	}
 
@@ -187,7 +191,9 @@ export class Chess extends ChessBase {
 		if(this.state.mode == PlayMode.retro) {
 			const history = this.state.history;
 			const last = history.length - 1;
-			const rawFEN = history.length > 0 ? history[last].before : this.state.initFEN;
+			const rawFEN = history.length > 0 ?
+				history[last].before :
+				this.state.initFEN;
 			const fen = manipulateFEN(rawFEN, resetMove);
 			if(fen != DEFAULT_POSITION) {
 				result += `[SetUp "1"]\n[FEN "${fen}"]\n\n`;
@@ -201,7 +207,9 @@ export class Chess extends ChessBase {
 				result += history[i].san + " ";
 			}
 		} else {
-			const fen = header && header.length ? header[0].before : this.state.initFEN;
+			const fen = header && header.length ?
+				header[0].before :
+				this.state.initFEN;
 			if(fen != DEFAULT_POSITION) {
 				result += `[SetUp "1"]\n[FEN "${fen}"]\n\n`;
 			}
@@ -235,7 +243,9 @@ export class Chess extends ChessBase {
 	}
 }
 
-export function formatGame(history: Move[], options?: Partial<PlayOption>): string {
+export function formatGame(
+	history: Move[], options?: Partial<PlayOption>
+): string {
 	if(history.length == 0) return "";
 	let result = "";
 	if(history[0].color == Color.black) result += history[0].before.split(" ")[5] + "... ";
@@ -250,14 +260,18 @@ export function formatGame(history: Move[], options?: Partial<PlayOption>): stri
 	return result.trimEnd();
 }
 
-export function number(h: Move, mode?: PlayMode, options = Chess.options): string {
+export function number(
+	h: Move, mode?: PlayMode, options = Chess.options
+): string {
 	if(!h) return "";
 	const num = h.before.match(/\d+$/)![0]; // The last number in FEN
 	const prefix = mode == PlayMode.retro && options.negative ? "-" : "";
 	return prefix + num;
 }
 
-export function format(h: Move, mode?: PlayMode, options: Partial<PlayOption> = Chess.options): string {
+export function format(
+	h: Move, mode?: PlayMode, options: Partial<PlayOption> = Chess.options
+): string {
 	if(!h) return "";
 	const isRetro = mode == PlayMode.retro;
 	let move = isRetro ? getFullNotation(h) : h.san;
@@ -268,8 +282,10 @@ export function format(h: Move, mode?: PlayMode, options: Partial<PlayOption> = 
 		}
 	}
 	if((isRetro || options.ep) && h.flags.includes("e")) {
-		// In retro mode, "ep" is mandatory, otherwise it would be ambiguous in general.
-		// It could be inferred if the next retraction is also given, but we cannot expect that.
+		// In retro mode, "ep" is mandatory,
+		// otherwise it would be ambiguous in general.
+		// It could be inferred if the next retraction is also given,
+		// but we cannot expect that.
 		move = move.replace(/([+#=]?)$/, "ep$1");
 	}
 	if(options.zero) move = move.replace("O-O-O", "0-0-0").replace("O-O", "0-0");

@@ -4,6 +4,7 @@ import { DEFAULT_SET, DEFAULT_SIZE, getDimensions } from "app/meta/option";
 import { inferDimension, makeForsyth } from "app/meta/fen";
 import { currentFEN, createNormalSnapshot } from "app/interface/squares";
 import { alert } from "app/meta/dialogs";
+import { t } from "app/i18n";
 
 function getURL(url: string): string {
 	return new URL(url, location.href).toString();
@@ -49,10 +50,12 @@ export const API = {
 	/**
 	 * This feature uses imgBB API. Tried a few other providers before:
 	 * 1. freeImage.host:\
-	 *    Doesn't have CORS headers as of Aug. 2023, and blocks corsproxy soon after I used it.
+	 *    Doesn't have CORS headers as of Aug. 2023,
+	 *    and blocks corsproxy soon after I used it.
 	 * 2. thumbSnap.com:\
 	 *    Image URL redirects to webpage when putting into browsers.\
-	 *    Still works fine in most use cases, but the image won't display on desktop Discord directly.
+	 *    Still works fine in most use cases,
+	 *    but the image won't display on desktop Discord directly.
 	 */
 	async copyUrl() {
 		gtag("event", "fen_gen_link");
@@ -69,7 +72,7 @@ export const API = {
 			if(!json.success) throw json.error.message;
 			return json.data.url + "?=" + normalForsyth(); // Adding fen to the URL is desirable in most use cases
 		} catch(e) {
-			alert(typeof e == "string" ? e : "Internet connection failed. Please try again later.");
+			alert(typeof e == "string" ? e : t("api.uploadError"));
 			throw e;
 		}
 	},

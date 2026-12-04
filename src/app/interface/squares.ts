@@ -143,9 +143,7 @@ export function pushState(): void {
 	const current = new URL(location.href).searchParams.get("fen") || DEFAULT;
 	const forsyth = currentFEN.value.split(" ")[0];
 	const url = forsyth == DEFAULT ? "" : "?fen=" + encodeURIComponent(forsyth);
-	if(forsyth !== current) {
-		history.pushState(null, "", url || ".");
-	}
+	if(forsyth !== current) history.pushState(null, "", url || ".");
 }
 
 export function createSnapshot(): Board {
@@ -186,9 +184,7 @@ function orthodoxForsyth(): string | null {
 	const { w, h } = store.board;
 	if(w != BOARD_SIZE || h != BOARD_SIZE) return null;
 	const ss = createNormalSnapshot();
-	for(const s of ss) {
-		if(s != "" && !s.match(/^[kqbsnrp]$/i)) return null;
-	}
+	for(const s of ss) if(s != "" && !s.match(/^[kqbsnrp]$/i)) return null;
 	return makeForsyth(ss);
 }
 
@@ -209,8 +205,12 @@ function edwards(check?: boolean): string {
 
 	const isRetro = p.mode == "retro";
 	if(check) {
-		if(isRetro || !Number.isSafeInteger(p.halfMove) || p.halfMove < 0) p.halfMove = 0;
-		if(isRetro || !Number.isSafeInteger(p.fullMove) || p.fullMove < 1) p.fullMove = 1;
+		if(isRetro || !Number.isSafeInteger(p.halfMove) || p.halfMove < 0) {
+			p.halfMove = 0;
+		}
+		if(isRetro || !Number.isSafeInteger(p.fullMove) || p.fullMove < 1) {
+			p.fullMove = 1;
+		}
 	}
 
 	const castle = isRetro ? "-" : getCastle(check);
@@ -277,7 +277,8 @@ export function parseFullFEN(fen: string): void {
 
 export function updateSN(): void {
 	let changed = false;
-	for(const s of squares) changed = checkInput(s, true) || changed; // order matters
+	// order matters
+	for(const s of squares) changed = checkInput(s, true) || changed;
 	if(changed) toFEN();
 }
 

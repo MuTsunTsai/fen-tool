@@ -24,7 +24,9 @@ const startPt: IPoint = { x: 0, y: 0 };
 const sq: IPoint = { x: 0, y: 0 };
 let currentSq: HTMLInputElement | undefined;
 let lastTap = 0, lastDown = 0;
-let ghost: HTMLCanvasElement, draggingValue: string | undefined, fromIndex: number;
+let ghost: HTMLCanvasElement,
+	draggingValue: string | undefined,
+	fromIndex: number;
 let path: null | IPoint[];
 let lastWheel = performance.now();
 
@@ -37,7 +39,11 @@ export function initDrag(): void {
 	cnvTemplate.ontouchstart = mouseDown;
 
 	document.body.onmousedown = event => {
-		if(!noEditing() && event.target != cnvTemplate && event.target != imgOverlay) cancelSelection();
+		if(
+			!noEditing() &&
+			event.target != cnvTemplate &&
+			event.target != imgOverlay
+		) cancelSelection();
 	};
 	document.body.onmousemove = mouseMove;
 	document.body.ontouchmove = mouseMove;
@@ -83,14 +89,18 @@ function mouseUp(event: MixedEvent): void {
 	if(state.play.playing) {
 		let result;
 		if(inBoard) {
-			if(checkPromotion(fromIndex, index)) return setSquare(squares[index], draggingValue);
-			else if(fromIndex != index) result = makeMove(fromIndex, index);
+			if(checkPromotion(fromIndex, index)) {
+				return setSquare(squares[index], draggingValue);
+			} else if(fromIndex != index) {
+				result = makeMove(fromIndex, index);
+			}
 		}
 		if(typeof result == "object") animate(result.before, result.after, result.move);
 		else sync();
 	} else if(inBoard) {
 		setSquare(squares[index], draggingValue);
-		if(currentSq && path && path.length > ROTATE_THRESHOLD) { // Touch rotation
+		// Touch rotation
+		if(currentSq && path && path.length > ROTATE_THRESHOLD) {
 			rotate(currentSq, getRotation(path));
 		}
 	} else {
@@ -172,9 +182,13 @@ function mouseDown(this: GlobalEventHandlers, event: MixedEvent): void {
 		event.targetTouches && event.targetTouches.length > 1) return;
 	const ev = wrapEvent(event);
 
-	if(document.activeElement) (document.activeElement as HTMLInputElement).blur();
+	if(document.activeElement) {
+		(document.activeElement as HTMLInputElement).blur();
+	}
 	const isCN = this != cnvTemplate;
-	const { offset, s } = isCN ? getRenderSize() : getRenderSize(cnvTemplate, status.hor);
+	const { offset, s } = isCN ?
+		getRenderSize() :
+		getRenderSize(cnvTemplate, status.hor);
 	const { w, h } = store.board;
 	startPt.x = ev.offsetX;
 	startPt.y = ev.offsetY;
@@ -205,7 +219,9 @@ function mouseDown(this: GlobalEventHandlers, event: MixedEvent): void {
 	}
 }
 
-function quickEdit(event: FederatedEvent, w: number, h: number, v: string, index: number): void {
+function quickEdit(
+	event: FederatedEvent, w: number, h: number, v: string, index: number
+): void {
 	event.preventDefault();
 	if(inRange(sq.x, sq.y, w, h)) {
 		const square = squares[index];
@@ -232,14 +248,18 @@ function handleMouseDownInPlayMode(event: FederatedEvent): void {
 	}
 }
 
-function handleGhost(event: FederatedEvent, s: number, offset: IPoint, index: number): void {
+function handleGhost(
+	event: FederatedEvent, s: number, offset: IPoint, index: number
+): void {
 	const [ox, oy] = [offset.x, offset.y];
 	event.preventDefault();
 	ghost.style.clip = `rect(${sq.y * s + oy + 1}px,${(sq.x + 1) * s + ox - 1}px,${(sq.y + 1) * s + oy - 1}px,${sq.x * s + ox + 1}px)`;
 	if(currentSq) {
 		draggingValue = currentSq.value;
 	} else {
-		draggingValue = status.hor ? templateValues[sq.x * TEMPLATE_SIZE + sq.y] : templateValues[index];
+		draggingValue = status.hor ?
+			templateValues[sq.x * TEMPLATE_SIZE + sq.y] :
+			templateValues[index];
 		status.dragging = "pending";
 	}
 }
@@ -259,7 +279,8 @@ function dragMove(event: FederatedEvent): void {
 	const { offset, s } = getRenderSize();
 	const { w, h, coordinates } = store.board;
 	const r = cnvMain.getBoundingClientRect();
-	const left = ghost == cnvTempGhost && coordinates && !status.hor ? r.left + LABEL_MARGIN : r.left;
+	const left = ghost == cnvTempGhost && coordinates && !status.hor ?
+		r.left + LABEL_MARGIN : r.left;
 	const y = Math.floor((event.clientY - r.top - offset.y) / s);
 	const x = Math.floor((event.clientX - r.left - offset.x) / s);
 	if(x !== sq.x || y !== sq.y) path = null;

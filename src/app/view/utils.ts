@@ -7,7 +7,9 @@ export interface DrawContext {
 	dpr: number;
 }
 
-export function createCanvasAndCtx(): [HTMLCanvasElement, CanvasRenderingContext2D] {
+type CreateResult = [HTMLCanvasElement, CanvasRenderingContext2D];
+
+export function createCanvasAndCtx(): CreateResult {
 	const canvas = document.createElement("canvas");
 	return [canvas, canvas.getContext("2d")!];
 }

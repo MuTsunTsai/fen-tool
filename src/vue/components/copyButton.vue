@@ -1,5 +1,11 @@
 <template>
-	<button type="button" class="btn nowrap" :class="props.class" @click="copy" :disabled="disabled || state == 1">
+	<button
+		type="button"
+		class="btn nowrap"
+		:class="props.class"
+		:disabled="disabled || state == 1"
+		@click="copy"
+	>
 		<i :class="['fa-solid fa-clipboard', 'fa-spin fa-solid fa-spinner', 'fa-solid fa-check'][state]"/>&ensp;<slot/>
 	</button>
 </template>

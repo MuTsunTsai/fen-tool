@@ -13,6 +13,7 @@ import "./tools/syzygy";
 import App from "../vue/app.vue";
 import { testResistFingerprinting } from "./meta/env";
 import { alert } from "./meta/dialogs";
+import { i18n, initLocale, t } from "./i18n";
 
 import "../../lib/bootstrap/bootstrap.scss";
 import "./style.scss";
@@ -51,8 +52,10 @@ addEventListener("keydown", e => {
 // startup
 //===========================================================
 
-createSSRApp(App).mount("#app");
+createSSRApp(App).use(i18n).mount("#app");
 status.envReady = true;
+
+initLocale();
 
 initSession();
 initLayout();
@@ -65,5 +68,5 @@ watchEffect(() => {
 watchEffect(updateEdwards);
 
 if(testResistFingerprinting()) {
-	alert(`It seems that you have turned on "privacy.resistFingerprinting" in your browser. FEN Tool would not work properly with this setting.\nPlease add "mutsuntsai.github.io" to "privacy.resistFingerprinting.exemptedDomains" and reload the tool to fix this.`);
+	alert(t("message.resistFingerprinting"));
 }

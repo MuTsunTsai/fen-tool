@@ -1,13 +1,13 @@
 <template>
 	<div class="d-flex mb-4">
-		<Edit />
-		<Project />
-		<Options />
-		<Api />
-		<Database />
-		<Play />
-		<Compute />
-		<BBS />
+		<Edit/>
+		<Project/>
+		<Options/>
+		<Api/>
+		<Database/>
+		<Play/>
+		<Compute/>
+		<BBS/>
 	</div>
 </template>
 

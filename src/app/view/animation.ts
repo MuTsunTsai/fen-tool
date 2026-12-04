@@ -32,14 +32,18 @@ export const animeSettings = {} as {
 
 let animation: Animation | undefined;
 
-export function animate(before: string, after: string, instruction: string, reverse: boolean = false): Promise<void> {
+export function animate(
+	before: string, after: string, instruction: string, reverse: boolean = false
+): Promise<void> {
 	stopAnimation();
 	animation = new Animation(before, after, instruction, reverse);
 	return animation.promise;
 }
 
 export function stopAnimation(useCallBack?: boolean): void {
-	if(animation) animation.stop(useCallBack ? animeSettings.callback : undefined);
+	if(animation) {
+		animation.stop(useCallBack ? animeSettings.callback : undefined);
+	}
 }
 
 class Animation {
@@ -55,7 +59,9 @@ class Animation {
 	private background!: ImageData;
 	private startTime: number | undefined;
 
-	constructor(before: string, after: string, instruction: string, reverse: boolean) {
+	constructor(
+		before: string, after: string, instruction: string, reverse: boolean
+	) {
 		this.after = reverse ? before : after;
 		this.reverse = reverse;
 
@@ -116,7 +122,9 @@ class Animation {
 			this.cursor = cursor;
 			drawBoard(ctx, this.stages[stageIndex].board, options, dpr);
 			// The next line depends on the `willReadFrequently` setting
-			this.background = ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height);
+			this.background = ctx.getImageData(
+				0, 0, ctx.canvas.width, ctx.canvas.height
+			);
 		} else {
 			ctx.putImageData(this.background, 0, 0);
 		}

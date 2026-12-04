@@ -19,11 +19,14 @@ const VALUE = RegExp(`^(?:${YACPDB}|${FFEN})$`, "iu");
 const FEN_TOKEN = RegExp(`\\/|\\d+|${YACPDB}|${FFEN}|.`, "iug");
 
 /**
- * There are two possible representation systems for blank squares concerning larger boards.
+ * There are two possible representation systems for blank squares
+ * concerning larger boards.
  * The "normal system" used by FFEN and internally by FEN Tool,
  * is to treat consecutive digits as a single token.
- * The other "single digit" system, on the other hand, treat each digit separately,
- * so 10 consecutive blank squares will have to represent as "91" or something equivalent.
+ * The other "single digit" system, on the other hand,
+ * treat each digit separately,
+ * so 10 consecutive blank squares will have to represent as "91"
+ * or something equivalent.
  * This functions normalizes the latter into the former.
  */
 export function normalizeSpaceRepresentation(fen: string): string {
@@ -78,7 +81,9 @@ function allEqual(numbers: number[]): boolean {
  * Parse FEN syntax.
  * @returns An array of values for each squares.
  */
-export function parseFEN(fen: string, w = BOARD_SIZE, h = BOARD_SIZE): string[] {
+export function parseFEN(
+	fen: string, w = BOARD_SIZE, h = BOARD_SIZE
+): string[] {
 	const values = fen.match(FEN_TOKEN) || [];
 	const result: string[] = [];
 	let ignoreNextSlash = false;
@@ -104,7 +109,9 @@ export function parseFEN(fen: string, w = BOARD_SIZE, h = BOARD_SIZE): string[] 
 /**
  * Make Forsyth notation from an array of values.
  */
-export function makeForsyth(values: string[], w = BOARD_SIZE, h = BOARD_SIZE): string {
+export function makeForsyth(
+	values: string[], w = BOARD_SIZE, h = BOARD_SIZE
+): string {
 	let aggregateSpaces = 0, result = "";
 	function flush(): void {
 		if(aggregateSpaces) result += aggregateSpaces;
@@ -126,7 +133,9 @@ export function makeForsyth(values: string[], w = BOARD_SIZE, h = BOARD_SIZE): s
 	return result;
 }
 
-export function normalize(v: string, useSN: boolean, convert?: boolean): string {
+export function normalize(
+	v: string, useSN: boolean, convert?: boolean
+): string {
 	// Text input shortcut
 	if(!v.match(VALUE)) {
 		if(v.match(ONE_EMOJI)) {
@@ -167,7 +176,9 @@ export function toYACPDB(value: string): string {
 	return "(" + (match[1] ? "!" : "") + v + (match[2] || "") + ")";
 }
 
-export function convertSN(value: string, useSN?: boolean, convert?: boolean): string {
+export function convertSN(
+	value: string, useSN?: boolean, convert?: boolean
+): string {
 	if(!value.match(/^-?(\*\d)?[sng]$/i)) return value;
 	if(useSN) {
 		if(convert) value = value.replace("s", "g").replace("S", "G");
@@ -196,7 +207,9 @@ export function parseXY(sq: string, h = BOARD_SIZE): IPoint {
 	return { x: sq.charCodeAt(0) - CHAR_A_OFFSET, y: h - Number(sq[1]) };
 }
 
-export function parseSquare(sq: string, w = BOARD_SIZE, h = BOARD_SIZE): number {
+export function parseSquare(
+	sq: string, w = BOARD_SIZE, h = BOARD_SIZE
+): number {
 	const { x, y } = parseXY(sq, h);
 	return y * w + x;
 }
@@ -205,7 +218,9 @@ export function emptyBoard(n: number): Board {
 	return Array.from({ length: n }, _ => "");
 }
 
-export function shift(array: string[], dx: number, dy: number, w = BOARD_SIZE, h = BOARD_SIZE): Board {
+export function shift(
+	array: string[], dx: number, dy: number, w = BOARD_SIZE, h = BOARD_SIZE
+): Board {
 	const result = emptyBoard(w * h);
 	result.anime = "";
 	for(let i = 0; i < h; i++) {
@@ -220,7 +235,9 @@ export function shift(array: string[], dx: number, dy: number, w = BOARD_SIZE, h
 	return result;
 }
 
-export function mirror(array: string[], d: string, w = BOARD_SIZE, h = BOARD_SIZE): Board {
+export function mirror(
+	array: string[], d: string, w = BOARD_SIZE, h = BOARD_SIZE
+): Board {
 	const result = emptyBoard(w * h);
 	result.anime = "";
 	for(let i = 0; i < h; i++) {
@@ -245,7 +262,9 @@ export function mirror(array: string[], d: string, w = BOARD_SIZE, h = BOARD_SIZ
 /**
  * Rotate an array and return the new array.
  */
-export function rotate(array: string[], d: Direction, w = BOARD_SIZE, h = BOARD_SIZE): Board {
+export function rotate(
+	array: string[], d: Direction, w = BOARD_SIZE, h = BOARD_SIZE
+): Board {
 	const result = emptyBoard(w * h);
 	if(w == h) result.anime = "";
 	for(let i = 0; i < w; i++) {
@@ -259,7 +278,9 @@ export function rotate(array: string[], d: Direction, w = BOARD_SIZE, h = BOARD_
 	return result;
 }
 
-function getRotatedCoordinates(i: number, j: number, w: number, h: number, d: number): IPoint {
+function getRotatedCoordinates(
+	i: number, j: number, w: number, h: number, d: number
+): IPoint {
 	if(d == 1) return { x: i, y: h - 1 - j };
 	if(d == 2) return { x: h - 1 - j, y: w - 1 - i };
 	return { x: w - 1 - i, y: j };

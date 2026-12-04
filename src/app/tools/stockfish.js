@@ -5,6 +5,7 @@ import { orthodoxFEN } from "app/interface/squares";
 import { STOCKFISH, onSession, state, status, store } from "app/store";
 import { importGame, loadChessModule } from "./play/play";
 import { alert } from "app/meta/dialogs";
+import { t } from "app/i18n";
 import { StockfishRunning, StockfishStatus } from "app/meta/enum";
 
 /**
@@ -82,8 +83,8 @@ function init(memory) {
 		};
 		stockfish.onerror = e => {
 			if(e.message.includes("RangeError")) reject(-1);
-			else if(e.message.includes("memory")) reject("Not enough memory.");
-			else reject("Unknown error has occurred.");
+			else if(e.message.includes("memory")) reject(t("stockfish.memory"));
+			else reject(t("stockfish.unknownError"));
 		};
 
 		cmd("uci");
@@ -97,7 +98,8 @@ function init(memory) {
 }
 
 function parseInfo(info) {
-	if(status.stockfish.running != StockfishRunning.running) return; // Prevent displaying weird results.
+	// Prevent displaying weird results.
+	if(status.stockfish.running != StockfishRunning.running) return;
 
 	const multi = info.match(/multipv (\d+)/);
 	if(!multi) return;
@@ -128,12 +130,13 @@ function parseInfo(info) {
 		// 	const m = chess.move(move);
 		// 	m.annotation = move.annotation;
 		// }
-
 		const h = state.stockfish.header;
 		chess.init(h.length ? h[h.length - 1].after : fen);
 
 		for(const match of matches) {
-			const move = chess.move({ from: match[1], to: match[2], promotion: match[3] });
+			const move = chess.move({
+				from: match[1], to: match[2], promotion: match[3],
+			});
 			if(move.san.endsWith("=")) {
 				// Stockfish doesn't stop here for some reason
 				cp = 0;
@@ -201,7 +204,7 @@ async function tryInitMemory(ready, memory) {
 		Stockfish.stop();
 		memory /= 2;
 		if(memory < MIN_MEMORY) {
-			throw new Error("Not enough memory.", { cause: e });
+			throw new Error(t("stockfish.memory"), { cause: e });
 		}
 		await tryInitMemory(init(memory), memory);
 	}
@@ -219,7 +222,7 @@ export const Stockfish = {
 		try {
 			await Promise.all(files.map(file => tryFetch(file)));
 		} catch {
-			alert("Download failed. Please check your network connection.");
+			alert(t("stockfish.downloadFailed"));
 			status.stockfish.status = StockfishStatus.notDownloaded;
 			return;
 		}
@@ -232,7 +235,7 @@ export const Stockfish = {
 			const memory = 128; // Default memory
 			const ready = init(memory);
 			fen = orthodoxFEN();
-			if(!fen) throw new Error("Only orthodox chess is supported.");
+			if(!fen) throw new Error(t("common.onlyOrthodox"));
 			if(!module) {
 				const m = await loadChessModule();
 				if(!module) module = m;

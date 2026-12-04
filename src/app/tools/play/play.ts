@@ -6,6 +6,7 @@ import { drawTemplate, load } from "app/view/render";
 import { orthodoxFEN, parseFullFEN, setFEN, setSquare, squares, toggleReadOnly } from "app/interface/squares";
 import { onSession, state, status, store } from "app/store";
 import { alert } from "app/meta/dialogs";
+import { t } from "app/i18n";
 import { Color, PlayMode, Tabs, TemplateRow } from "app/meta/enum";
 import { BOARD_SIZE } from "app/meta/constants";
 import { RANK_1ST, RANK_8TH, MASK } from "./data";
@@ -50,11 +51,16 @@ function goto(n: number): void {
 		const move = p.history[back ? m : n];
 		let act = move.from + move.to;
 		if(move.flags == "k" || move.flags == "q") act += "," + castlingRookMove(move);
-		animate(move.before, move.after, act, back != (state.play.mode == PlayMode.retro));
+		animate(
+			move.before, move.after, act,
+			back != (state.play.mode == PlayMode.retro)
+		);
 	}
 }
 
-export function makeMove(fromIndex: number, toIndex: number, promotion?: string): boolean | CastlingAnimation {
+export function makeMove(
+	fromIndex: number, toIndex: number, promotion?: string
+): boolean | CastlingAnimation {
 	const from = toSquare(fromIndex) as Square;
 	const to = toSquare(toIndex) as Square;
 	if(state.play.mode == PlayMode.retro) {
@@ -115,7 +121,9 @@ export function confirmPromotion(from: number, to: string): void {
 export function checkPromotion(from: number, to: number): boolean {
 	const mode = state.play.mode;
 	if(mode == PlayMode.retro) return false;
-	if(mode == PlayMode.pass && getSquareColor(from) != chess.turn()) chess.switchSide();
+	if(mode == PlayMode.pass && getSquareColor(from) != chess.turn()) {
+		chess.switchSide();
+	}
 	if(!chess.checkPromotion(toSquare(from), toSquare(to))) return false;
 	pendingTarget = to;
 	state.play.pendingPromotion = true;
@@ -132,7 +140,9 @@ export function checkDragPrecondition(index: number): boolean {
 	if(state.play.pendingPromotion) return false;
 	if(mode != PlayMode.retro && chess.isGameOver()) return false;
 	const colorMatchTurn = getSquareColor(index) == chess.turn();
-	if(mode != PlayMode.pass && colorMatchTurn != (mode == PlayMode.normal)) return false;
+	if(mode != PlayMode.pass && colorMatchTurn != (mode == PlayMode.normal)) {
+		return false;
+	}
 	return true;
 }
 
@@ -177,9 +187,13 @@ export function retroClick(x: number, y: number): void {
 	if(x == 2) return;
 	const retro = state.play.retro;
 	const matchTurn = x == 0 == (chess.turn() == Color.black);
-	const toggle = (p: PieceSymbolR): void => { retro.uncapture = retro.uncapture == p ? undefined : p; };
+	const toggle = (p: PieceSymbolR): void => {
+		retro.uncapture = retro.uncapture == p ? undefined : p;
+	};
 	if(matchTurn) {
-		if(TemplateRow.k < y && y < TemplateRow.x) toggle(types[y] as PieceSymbolR);
+		if(TemplateRow.k < y && y < TemplateRow.x) {
+			toggle(types[y] as PieceSymbolR);
+		}
 		if(y == TemplateRow.p || y == TemplateRow.c) retro.unpromote = false;
 	} else if(y == TemplateRow.p) {
 		retro.unpromote = !retro.unpromote;
@@ -203,7 +217,7 @@ export const PLAY = {
 	async start() {
 		try {
 			const fen = orthodoxFEN();
-			if(!fen) throw new Error("Only orthodox chess is supported.");
+			if(!fen) throw new Error(t("common.onlyOrthodox"));
 
 			await loadChessModule();
 			chess.init(fen);

@@ -19,7 +19,9 @@ export const Main = String.raw`(?<mod>hcc)?(?:(?<move>0-0(?:-0)?|${Normal})(?:${
 const Main_raw = Main.replace(/\?<[^>]+>/g, "");
 export const Step = String.raw`(?<count>\d+\.(?:\.\.)?)?(?<main>${Main_raw}(?:\/${Main_raw})*)(?: [+#=])?`;
 
-export function setPiece(board: Board, sq: string, piece: string, color?: Color): string {
+export function setPiece(
+	board: Board, sq: string, piece: string, color?: Color
+): string {
 	if(color == "w") piece = piece.toUpperCase();
 	if(color == "b") piece = piece.toLowerCase();
 	if(color == "n") piece = "-" + piece.toLowerCase();
@@ -27,7 +29,9 @@ export function setPiece(board: Board, sq: string, piece: string, color?: Color)
 	return piece;
 }
 
-export function movePiece(board: Board, from: string, to: string, animation?: string[]): string {
+export function movePiece(
+	board: Board, from: string, to: string, animation?: string[]
+): string {
 	if(animation) animation.push(from + to);
 	const a = parseSquare(from);
 	const b = parseSquare(to);

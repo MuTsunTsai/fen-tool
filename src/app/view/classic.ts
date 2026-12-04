@@ -21,7 +21,10 @@ const maskAlpha = {} as Record<number, number[]>;
 const [mask, maskCtx] = createCanvasAndCtx();
 const [glow, glowCtx] = createCanvasAndCtx();
 
-export function drawGlow(ctx: CanvasRenderingContext2D, pieces: HTMLCanvasElement, context: DrawContext): void {
+export function drawGlow(
+	ctx: CanvasRenderingContext2D,
+	pieces: HTMLCanvasElement, context: DrawContext
+): void {
 	const { dpr, options } = context;
 	createGlow(pieces, options.size, dpr);
 
@@ -31,7 +34,9 @@ export function drawGlow(ctx: CanvasRenderingContext2D, pieces: HTMLCanvasElemen
 	ctx.drawImage(glow, 0, 0);
 }
 
-export function drawClassic(ctx: CanvasRenderingContext2D, size: number, light: number): void {
+export function drawClassic(
+	ctx: CanvasRenderingContext2D, size: number, light: number
+): void {
 	ctx.strokeStyle = "black";
 	ctx.lineWidth = size / CLASSIC_WIDTH_FACTOR;
 	ctx.fillStyle = "#fff";
@@ -51,7 +56,9 @@ export function drawClassic(ctx: CanvasRenderingContext2D, size: number, light: 
 	ctx.stroke();
 }
 
-function createGlow(pieces: HTMLCanvasElement, size: number, dpr: number): void {
+function createGlow(
+	pieces: HTMLCanvasElement, size: number, dpr: number
+): void {
 	glow.width = mask.width = pieces.width;
 	glow.height = mask.height = pieces.height;
 
@@ -77,7 +84,9 @@ function getMask(id: number): number[] {
 	if(!(id in maskAlpha)) {
 		const binary = atob(maskAlphaRaw[id]);
 		const result = [];
-		for(let i = 0; i < binary.length; i++) result.push(binary.charCodeAt(i));
+		for(let i = 0; i < binary.length; i++) {
+			result.push(binary.charCodeAt(i));
+		}
 		maskAlpha[id] = result;
 	}
 	return maskAlpha[id];

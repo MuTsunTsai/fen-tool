@@ -1,48 +1,76 @@
 <template>
 	<section :class="{ show: state.tab == 8 }">
-		<input type="file" class="d-none" id="project_file" @change="open($event.target)" accept=".fentool,.olv,.yml,.yaml">
+		<input
+			id="project_file"
+			type="file"
+			class="d-none"
+			accept=".fentool,.olv,.yml,.yaml"
+			@change="open($event.target)"
+		>
 		<div class="btn-gap">
 			<div class="btn-group">
 				<button type="button" class="btn btn-primary pe-2" @click="Project.add()">
-					<i class="fa-solid fa-plus"/>&ensp;Add
+					<i class="fa-solid fa-plus"/>&ensp;{{ $t("project.add") }}
 				</button>
-				<button type="button" class="ps-2 btn btn-primary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown"
-					aria-haspopup="true" aria-expanded="false">
-					<span class="visually-hidden">Toggle Dropdown</span>
+				<button
+					type="button"
+					class="ps-2 btn btn-primary dropdown-toggle dropdown-toggle-split"
+					data-bs-toggle="dropdown"
+					aria-haspopup="true"
+					aria-expanded="false"
+				>
+					<span class="visually-hidden">{{ $t("project.toggleDropdown") }}</span>
 				</button>
 				<div class="dropdown-menu">
-					<div class="dropdown-item" @click="Project.add(true)">As a Popeye problem</div>
+					<div class="dropdown-item" @click="Project.add(true)">{{ $t("project.addPopeye") }}</div>
 				</div>
 			</div>
 
-			<label for="project_file" class="btn btn-secondary" title="Open a project file">
-				<i class="fa-regular fa-folder-open"/>&ensp;Open
+			<label for="project_file" class="btn btn-secondary" :title="$t('project.openTitle')">
+				<i class="fa-regular fa-folder-open"/>&ensp;{{ $t("project.open") }}
 			</label>
-			<a :href="status.envReady ? Project.link.value : undefined" download="project.fentool" class="btn btn-secondary"
-				title="Save project file">
-				<i class="fa-solid fa-download"/>&ensp;Save
+			<a
+				:href="status.envReady ? Project.link.value : undefined"
+				download="project.fentool"
+				class="btn btn-secondary"
+				:title="$t('project.saveTitle')"
+			>
+				<i class="fa-solid fa-download"/>&ensp;{{ $t("project.save") }}
 			</a>
-			<button class="btn btn-secondary" @click="Project.reset()" title="Clear all positions in the project">
-				<i class="fa-regular fa-file"/>&ensp;Clear
+			<button class="btn btn-secondary" :title="$t('project.clearTitle')" @click="Project.reset()">
+				<i class="fa-regular fa-file"/>&ensp;{{ $t("project.clear") }}
 			</button>
 		</div>
-		<div @mousedown.stop v-if="status.envReady" class="mt-3">
+		<div v-if="status.envReady" class="mt-3" @mousedown.stop>
 			<div v-if="!store.project.length" class="p-1">
 				<div class="d-flex flex-wrap">
 					<div style="flex-basis: max-content;">
-						No positions in the project yet.&nbsp;
+						{{ $t("project.empty") }}&nbsp;
 					</div>
 					<div style="flex-basis: max-content;">
-						Click "Add" to add position.
+						{{ $t("project.emptyHint", { add: $t("project.add") }) }}
 					</div>
 				</div>
 			</div>
-			<SlickList axis="xy" v-model:list="store.project" :distance="env.isTouch ? 0 : 10" class="thumbnail-container"
-				:class="{ sorting: sorting }" @sort-start="sorting = true" @sort-end="sorting = false"
-				:press-delay="env.isTouch ? 200 : 0" helper-class="thumbnail-ghost">
-				<SlickItem v-for="(item, i) of store.project" :index="i" :key="item.id">
+			<SlickList
+				v-model:list="store.project"
+				axis="xy"
+				:distance="env.isTouch ? 0 : 10"
+				class="thumbnail-container"
+				:class="{ sorting: sorting }"
+				:press-delay="env.isTouch ? 200 : 0"
+				helper-class="thumbnail-ghost"
+				@sort-start="sorting = true"
+				@sort-end="sorting = false"
+			>
+				<SlickItem v-for="(item, i) of store.project" :key="item.id" :index="i">
 					<div class="thumbnail-wrapper" :class="{ touch: env.isTouch }" @dragstart.prevent>
-						<img :fen="getFen(item)" @click="set(item)" class="thumbnail" :class="{ disabled: noEditing() }">
+						<img
+							:fen="getFen(item)"
+							class="thumbnail"
+							:class="{ disabled: noEditing() }"
+							@click="set(item)"
+						>
 						<i class="fa-solid fa-circle-xmark text-danger" @click="Project.remove(i)"/>
 					</div>
 				</SlickItem>

@@ -6,7 +6,8 @@ let shouldScroll = false;
 
 function isAlmostBottom(): boolean {
 	const threshold = 30;
-	return Boolean(el) && el.scrollTop + el.clientHeight + threshold > el.scrollHeight;
+	return Boolean(el) &&
+		el.scrollTop + el.clientHeight + threshold > el.scrollHeight;
 }
 
 export function updateShouldScroll(): void {
@@ -21,12 +22,14 @@ export function tryScroll(): void {
 }
 
 export function scrollTo(step: HTMLSpanElement): void {
-	// We cannot simply use scrollIntoView here, as that will also scroll the entire page,
+	// We cannot simply use scrollIntoView here,
+	// as that will also scroll the entire page,
 	// which is not the desired behavior.
 	const margin = 10;
 	const top = step.offsetTop - margin;
 	if(el.scrollTop > top) el.scrollTop = top;
-	const bottom = step.offsetTop + step.clientHeight - el.clientHeight + margin;
+	const bottom =
+		step.offsetTop + step.clientHeight - el.clientHeight + margin;
 	if(el.scrollTop < bottom) el.scrollTop = bottom;
 	const left = step.offsetLeft - margin;
 	if(el.scrollLeft > left) el.scrollLeft = left;

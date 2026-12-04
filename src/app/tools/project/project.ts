@@ -1,6 +1,7 @@
 import { shallowRef, watchEffect } from "vue";
 
 import { alert, confirm } from "app/meta/dialogs";
+import { t } from "app/i18n";
 import { state, store } from "app/store";
 import { currentFEN } from "app/interface/squares";
 import { makeEntry } from "./entry";
@@ -39,7 +40,7 @@ function parseTextFormat(content: string): ProjectEntry[] | null {
 
 export const Project = {
 	async reset() {
-		if(store.project.length && await confirm("Are you sure you want to clear all entries?")) {
+		if(store.project.length && await confirm(t("project.confirmClear"))) {
 			if(store.project.length) store.project = [];
 		}
 	},
@@ -60,14 +61,16 @@ export const Project = {
 	async open(file: File) {
 		const content = await readFile(file);
 		const olive = await getOlive();
-		for(const parser of [parseFenToolFormat, olive.parseOliveFormat, parseTextFormat]) {
+		for(const parser of [
+			parseFenToolFormat, olive.parseOliveFormat, parseTextFormat,
+		]) {
 			const project = parser(content);
 			if(project) {
 				store.project = project;
 				return;
 			}
 		}
-		alert("Unable to parse the file. The format cannot be recognized.");
+		alert(t("project.parseError"));
 	},
 	link: shallowRef(""),
 };

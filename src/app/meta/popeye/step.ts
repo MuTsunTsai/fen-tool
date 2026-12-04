@@ -9,14 +9,18 @@ import type { ParseState, Problem } from "./types";
 const MAIN = new RegExp(Main);
 const STEP = new RegExp(Step);
 
-export function processStep(text: string, state: ParseState, factory: MakeStepFactory): string {
+export function processStep(
+	text: string, state: ParseState, factory: MakeStepFactory
+): string {
 	const { stack, ordering } = state;
 	const groups = text.match(STEP)!.groups!;
 	const count = groups.count;
 	const initPosition = getInitPosition(state.currentProblem);
 	let before: string | undefined;
 	if(count) {
-		const index = stack.findIndex(s => s.move == count || parseInt(s.move) > parseInt(count));
+		const index = stack.findIndex(
+			s => s.move == count || parseInt(s.move) > parseInt(count)
+		);
 		if(index >= 0) before = retract(state, index, initPosition);
 	}
 	const color = ordering[!count || count.endsWith("...") ? 1 : 0] as Color;
@@ -45,7 +49,9 @@ export function processStep(text: string, state: ParseState, factory: MakeStepFa
 	}
 
 	const fen = makeForsyth(board);
-	if(count) stack.push({ move: count, color, fen, imitators: imitators?.concat() });
+	if(count) {
+		stack.push({ move: count, color, fen, imitators: imitators?.concat() });
+	}
 	if(oldImitators) animateImitators(oldImitators, animation);
 	return (stack.length == 1 && count ? factory("*", initPosition) + " " : "") + factory(text, fen, animation, before);
 }
@@ -54,11 +60,17 @@ export function getInitPosition(problem: Problem): string {
 	return problem.pg ? INIT_FORSYTH : problem.fen;
 }
 
-function retract(state: ParseState, index: number, initPosition: string): string {
+function retract(
+	state: ParseState, index: number, initPosition: string
+): string {
 	const before = index > 0 ? state.stack[index - 1].fen : initPosition;
 	state.board = parseFEN(before);
 	if(state.imitators) {
-		state.imitators = (index > 0 ? state.stack[index - 1].imitators : state.currentProblem.imitators).concat();
+		state.imitators = (
+			index > 0 ?
+				state.stack[index - 1].imitators :
+				state.currentProblem.imitators
+		).concat();
 	}
 	state.stack.length = index;
 	return before;
@@ -77,7 +89,10 @@ function animateImitators(oldImitators: string[], animation: string[]): void {
 
 type Groups = Record<string, string>;
 
-function makeMove(board: Board, color: Color, g: Groups, imitators: string[], animation: string[]): void {
+function makeMove(
+	board: Board, color: Color, g: Groups,
+	imitators: string[], animation: string[]
+): void {
 	let to, p;
 	if(g.move.startsWith("0-0")) {
 		const rank = color == Color.white ? "1" : "8";
@@ -93,7 +108,9 @@ function makeMove(board: Board, color: Color, g: Groups, imitators: string[], an
 		imitators.push(to);
 		setPiece(board, to, toNormalPiece("I"), Color.neutral);
 	} else if(g.p) {
-		setPiece(board, to, p = toNormalPiece(g.p), g.pc ? g.pc as Color : color); // promotion & Einstein
+		setPiece(
+			board, to, p = toNormalPiece(g.p), g.pc ? g.pc as Color : color
+		); // promotion & Einstein
 	}
 	if(g.cc) {
 		setPiece(board, to, p, g.cc as Color); // Volage
@@ -106,7 +123,10 @@ function makeAfterMove(board: Board, g: Groups, animation: string[]): void {
 	for(const token of tokens) {
 		const promote = token.match(new RegExp(Promotion));
 		if(promote) {
-			const piece = setPiece(board, from, toNormalPiece(promote.groups!.p), promote.groups!.pc as Color);
+			const piece = setPiece(
+				board, from,
+				toNormalPiece(promote.groups!.p), promote.groups!.pc as Color
+			);
 			if(animation) animation[animation.length - 1] += "=" + piece;
 		} else {
 			movePiece(board, from, token, animation);

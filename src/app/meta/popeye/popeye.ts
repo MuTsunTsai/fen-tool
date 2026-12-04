@@ -12,11 +12,15 @@ const TOKEN = new RegExp(String.raw`\n\n+|(?:${Twin})|(?:${Step})`, "g");
 
 export type MakeStepFactory = typeof makeStep;
 
-export function formatSolution(input: string, initFEN: string, output: string): string {
+export function formatSolution(
+	input: string, initFEN: string, output: string
+): string {
 	return parseSolution(input, initFEN, output, makeStep);
 }
 
-export function parseSolution(input: string, initFEN: string, output: string, factory: MakeStepFactory): string {
+export function parseSolution(
+	input: string, initFEN: string, output: string, factory: MakeStepFactory
+): string {
 	if(!initFEN) return output;
 	console.log(output);
 	output = output
@@ -29,7 +33,9 @@ export function parseSolution(input: string, initFEN: string, output: string, fa
 	output = output.replace(TOKEN, text => {
 		if(error) return text;
 		try {
-			if(parseReset(context, text) || parseTwin(context, text)) return text;
+			if(parseReset(context, text) || parseTwin(context, text)) {
+				return text;
+			}
 			context.state.solutionPrinted = true;
 			return processStep(text, context.state, factory);
 		} catch(e) {
@@ -46,7 +52,9 @@ export function parseSolution(input: string, initFEN: string, output: string, fa
 		.replace(/\n/g, "<br>");
 }
 
-function createParseContext(input: string, initFEN: string, output: string): ParseContext {
+function createParseContext(
+	input: string, initFEN: string, output: string
+): ParseContext {
 	const options = parseInput(input);
 	const stipulations = getStipulations(input);
 	const initProblem = {
@@ -98,7 +106,8 @@ function parseTwin(context: ParseContext, text: string): boolean {
 	state.currentProblem = clone(twin[1] ? state.currentProblem : initProblem);
 	const stip = stipulations[++state.stipIndex];
 	if(stip) {
-		state.currentProblem.ordering = inferMoveOrdering(stip, options.halfDuplex);
+		state.currentProblem.ordering =
+			inferMoveOrdering(stip, options.halfDuplex);
 		state.currentProblem.pg = (/dia/i).test(stip);
 	}
 	state.ordering = state.currentProblem.ordering;
@@ -172,7 +181,9 @@ function getDuplexSeparator(output: string): string {
 	return "\n".repeat(Math.max(...counts));
 }
 
-function makeStep(text: string, fen: string, animation?: string[], before?: string): string {
+function makeStep(
+	text: string, fen: string, animation?: string[], before?: string
+): string {
 	const init = text == "*" ? "init " : "";
 	fen = fen
 		.replace(/-/g, "&#45;") // To prevent being processed again

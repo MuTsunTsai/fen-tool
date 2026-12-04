@@ -3,6 +3,14 @@ import { createConfig } from "@mutsuntsai/eslint";
 
 export default defineConfig([
 	...createConfig({
+		globals: {
+			esm: ["./*.{js,ts}", "scripts/*.js"],
+			browser: ["src/**"],
+		},
+		html: {
+			"no-var": "off",
+			"vars-on-top": "off",
+		},
 		ignores: ["docs/**/*", "lib/**/*.js"],
 		import: {
 			files: ["src/**/*.vue", "src/app/**/*.js", "**/*.ts", "./*.js"],
@@ -13,21 +21,13 @@ export default defineConfig([
 				"src/vue",
 			],
 		},
-		globals: {
-			esm: ["./*.{js,ts}", "scripts/*.js"],
-			browser: ["src/**"],
-		},
-		html: {
-			"no-var": "off",
-			"vars-on-top": "off",
-		},
-		rstest: ["test/**"],
 		playwright: ["e2e/**"],
+		rstest: ["test/**"],
 	}),
 
-	/////////////////////////////////////////////////////////////////////////////////////////////////////
+	////////////////////////////////////////////////////////////////////////////
 	// Specific scopes
-	/////////////////////////////////////////////////////////////////////////////////////////////////////
+	////////////////////////////////////////////////////////////////////////////
 
 	{
 		files: ["src/app/**/*.js"],

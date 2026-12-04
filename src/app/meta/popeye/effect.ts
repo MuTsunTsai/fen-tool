@@ -10,9 +10,13 @@ const EF_SWAP = new RegExp(`^${P}(?<from>${SQ})&lt;-&gt;${P}(?<to>${SQ})$`);
 const EF_CHANGE = new RegExp(`^(?<at>${SQ})=(?<c>[nwb])?(?:r?(?<p>${P}))?$`);
 const EF_IMITATOR = new RegExp(`^I${SQ}(,${SQ})*$`);
 
-export function makeEffect(board: Board, extra: string, imitators: string[]): string | void {
+export function makeEffect(
+	board: Board, extra: string, imitators: string[]
+): string | void {
 	let g = extra.match(EF_ADD)?.groups;
-	if(g) return setPiece(board, g.at, toNormalPiece(g.p || g.is), g.c as Color);
+	if(g) {
+		return setPiece(board, g.at, toNormalPiece(g.p || g.is), g.c as Color);
+	}
 
 	g = extra.match(EF_REMOVE)?.groups;
 	if(g) return setPiece(board, g.at, "");

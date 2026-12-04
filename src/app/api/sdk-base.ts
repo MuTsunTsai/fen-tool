@@ -23,7 +23,9 @@ function setup(img: HTMLImageElement): void {
 		img.title = currentConfig.getTitle(fen, img.dataset);
 	};
 	const fen = img.getAttribute("fen")!;
-	const options = makeOption(Object.assign({}, currentConfig.getDefault(), img.dataset));
+	const options = makeOption(
+		Object.assign({}, currentConfig.getDefault(), img.dataset)
+	);
 	const dim = inferDimension(fen);
 	if(dim) Object.assign(options, dim);
 	const { w, h } = getDimensions(options);
@@ -34,8 +36,12 @@ function setup(img: HTMLImageElement): void {
 
 function check(node: Node): void {
 	if(node instanceof Element) {
-		if(node.matches(selector)) setup(node as HTMLImageElement);
-		else node.querySelectorAll(selector).forEach(img => setup(img as HTMLImageElement));
+		if(node.matches(selector)) {
+			setup(node as HTMLImageElement);
+		} else {
+			node.querySelectorAll(selector)
+				.forEach(img => setup(img as HTMLImageElement));
+		}
 	}
 }
 

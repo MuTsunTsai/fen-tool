@@ -25,6 +25,7 @@
 		"bootstrap": "^5.3.9",
 		"chess.js": "1.2.0",
 		"vue": "^3.5.47",
+		"vue-i18n": "^11.4.25",
 		"vue-slicksort": "^2.0.5",
 		"workbox-precaching": "^7.4.1",
 		"workbox-routing": "^7.4.1",

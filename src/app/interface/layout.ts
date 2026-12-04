@@ -24,7 +24,8 @@ function bodyWidth(): number {
 	return document.body.clientWidth / (state.split ? 2 : 1);
 }
 
-// On mobile devices, canvas context might get recycled when the app goes to background.
+// On mobile devices, canvas context might get recycled
+// when the app goes to background.
 // We force re-render when we get back to ensure everything is in display.
 document.addEventListener("visibilitychange", () => {
 	if(document.visibilityState == "visible") {
@@ -33,7 +34,9 @@ document.addEventListener("visibilitychange", () => {
 	}
 });
 
-export async function setOption(o: Partial<BoardOptions>, force?: boolean): Promise<void> {
+export async function setOption(
+	o: Partial<BoardOptions>, force?: boolean
+): Promise<void> {
 	const options = store.board;
 	const changed: Record<string, boolean> = {};
 	for(const k in o) {
@@ -128,7 +131,8 @@ export function resize(): void {
 	const rem = getREM();
 	if(store.board.collapse) {
 		Zone.style.width = "120%"; // First we enlarge the whole thing, to correctly measure DragZone.
-		Zone.style.width = DragZone.clientWidth + 2 * X_GAP * rem + PX; // Then we set the size by DragZone.
+		// Then we set the size by DragZone.
+		Zone.style.width = DragZone.clientWidth + 2 * X_GAP * rem + PX;
 	} else {
 		Zone.style.width = "unset";
 	}
@@ -141,7 +145,10 @@ export function resize(): void {
 	setSquareSize(r.s);
 
 	const NUM_GAPS = 3; // 2 on the sides and 1 in between
-	if(Zone.clientWidth < DragZone.clientWidth + cnvMain.clientWidth + NUM_GAPS * X_GAP * rem) {
+	if(
+		Zone.clientWidth <
+		DragZone.clientWidth + cnvMain.clientWidth + NUM_GAPS * X_GAP * rem
+	) {
 		EditZone.style.marginTop = -DragZone.clientHeight + PX;
 		EditZone.style.width = DragZone.clientWidth + PX;
 		status.collapse = true;

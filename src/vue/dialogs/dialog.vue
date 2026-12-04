@@ -1,5 +1,5 @@
 <template>
-	<div class="modal fade modal-second" ref="el">
+	<div ref="el" class="modal fade modal-second">
 		<div class="modal-dialog modal-dialog-centered">
 			<div class="modal-content">
 				<div class="modal-body" v-html="message"/>
@@ -17,12 +17,12 @@
 
 <script setup lang="ts">
 	import Modal from "bootstrap/js/dist/modal";
-	import { onMounted, shallowRef } from "vue";
+	import { onMounted, shallowRef, useTemplateRef } from "vue";
 
 	defineOptions({ name: "DialogModal" });
 
 	let modal: Modal;
-	const el = shallowRef<HTMLElement>();
+	const el = useTemplateRef("el");
 
 	onMounted(() => {
 		modal = new Modal(el.value!, { backdrop: "static" });

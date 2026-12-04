@@ -107,7 +107,8 @@ function drawEp(size: number): void {
 
 function drawMask(except: number[], size: number): void {
 	ctxTemplate.save();
-	ctxTemplate.globalAlpha = status.isDark ? MASK_ALPHA_DARK : MASK_ALPHA_LIGHT;
+	ctxTemplate.globalAlpha = status.isDark ?
+		MASK_ALPHA_DARK : MASK_ALPHA_LIGHT;
 	ctxTemplate.fillStyle = "black";
 	for(let i = 0; i < TEMPLATE_SIZE; i++) {
 		for(let j = 0; j < BOARD_SIZE; j++) {
@@ -163,15 +164,25 @@ function drawSelectionCore(x: number, y: number): void {
 	const offset = 0.5;
 	const drawLines = (...line: [number, number][][]): void => {
 		for(const pt of line) {
-			ctxTemplate.moveTo(x * size + unit * (pt[0][0] + offset), y * size + unit * (pt[0][1] + offset));
+			ctxTemplate.moveTo(
+				x * size + unit * (pt[0][0] + offset),
+				y * size + unit * (pt[0][1] + offset)
+			);
 			for(let i = 1; i < pt.length; i++) {
-				ctxTemplate.lineTo(x * size + unit * (pt[i][0] + offset), y * size + unit * (pt[i][1] + offset));
+				ctxTemplate.lineTo(
+					x * size + unit * (pt[i][0] + offset),
+					y * size + unit * (pt[i][1] + offset)
+				);
 			}
 		}
 	};
 	ctxTemplate.beginPath();
-	// eslint-disable-next-line @typescript-eslint/no-magic-numbers
-	drawLines([[0, 2], [0, 0], [2, 0]], [[5, 0], [7, 0], [7, 2]], [[7, 5], [7, 7], [5, 7]], [[0, 5], [0, 7], [2, 7]]);
+	/* eslint-disable @typescript-eslint/no-magic-numbers */
+	drawLines(
+		[[0, 2], [0, 0], [2, 0]], [[5, 0], [7, 0], [7, 2]],
+		[[7, 5], [7, 7], [5, 7]], [[0, 5], [0, 7], [2, 7]]
+	);
+	/* eslint-enable @typescript-eslint/no-magic-numbers */
 	ctxTemplate.stroke();
 }
 
@@ -211,7 +222,9 @@ export function drawEmpty(context: CanvasRenderingContext2D): void {
 }
 
 export function getBlob(): Promise<Blob> {
-	return new Promise<Blob>(resolve => cnvHidden.toBlob(resolve as BlobCallback));
+	return new Promise<Blob>(
+		resolve => cnvHidden.toBlob(resolve as BlobCallback)
+	);
 }
 
 export function updateBG(): void {

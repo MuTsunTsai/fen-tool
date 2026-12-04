@@ -41,7 +41,8 @@ export function drawPiece(
 		if(neutral && bw) {
 			ctx.drawImage(
 				assets,
-				(1 + f) * size * dpr, typeIndex * size * dpr, size * (1 - f) * dpr, size * dpr,
+				(1 + f) * size * dpr, typeIndex * size * dpr,
+				size * (1 - f) * dpr, size * dpr,
 				size * f, 0, size * (1 - f), size
 			);
 		}
@@ -58,7 +59,9 @@ interface PieceContext {
 	typeIndex: number;
 }
 
-function parsePiece(value: string | undefined, options: BoardOptions): PieceContext | null {
+function parsePiece(
+	value: string | undefined, options: BoardOptions
+): PieceContext | null {
 	if(value === undefined) value = "";
 
 	const neutral = Boolean(value) && value.startsWith("-");
@@ -84,7 +87,9 @@ function getShiftX(context: PieceContext, bw: boolean): number {
 	else return value == lower ? 0 : 1;
 }
 
-function getFraction(neutral: boolean, lower: string, bw: boolean, options: BoardOptions): number {
+function getFraction(
+	neutral: boolean, lower: string, bw: boolean, options: BoardOptions
+): number {
 	if(!neutral || !bw) return 1;
 	return lower == "n" ? options.knightOffset : DEFAULT_KNIGHT_OFFSET;
 }
@@ -93,7 +98,9 @@ function getHeight(measure: TextMetrics): number {
 	return measure.actualBoundingBoxAscent - measure.actualBoundingBoxDescent;
 }
 
-function drawText(ctx: CanvasRenderingContext2D, text: string, size: number): void {
+function drawText(
+	ctx: CanvasRenderingContext2D, text: string, size: number
+): void {
 	ctx.save();
 	const isEmoji = ONE_EMOJI.test(text);
 	const font = size - TEXT_PADDING;

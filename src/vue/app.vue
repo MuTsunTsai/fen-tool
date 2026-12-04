@@ -2,18 +2,18 @@
 	<div style="display: contents;">
 		<main class="d-flex justify-content-center p-3">
 			<div class="flex-grow-0 text-start" style="max-width: 100%;">
-				<FenHeader />
-				<Zone />
+				<FenHeader/>
+				<Zone/>
 				<div v-cloak class="w-passive-100">
-					<Menu />
-					<Sections />
+					<Menu/>
+					<Sections/>
 				</div>
 				<hr>
-				<AppFooter />
+				<AppFooter/>
 			</div>
 		</main>
-		<Alert />
-		<Confirm />
+		<Alert/>
+		<Confirm/>
 		<iframe v-if="state.split" src="."/>
 	</div>
 </template>

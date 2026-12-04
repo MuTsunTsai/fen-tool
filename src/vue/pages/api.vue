@@ -2,28 +2,28 @@
 	<section :class="{ show: state.tab == 5 }">
 		<div class="mb-2 btn-gap">
 			<CopyButton :factory="API.copyBase64" class="btn-secondary" :disabled="local">
-				Copy base64 link
+				{{ $t("api.copyBase64") }}
 			</CopyButton>
 			<CopyButton :factory="API.copyBase64Img" class="btn-secondary" :disabled="local">
-				Copy base64 &lt;img&gt; code
+				{{ $t("api.copyBase64Img") }}
 			</CopyButton>
 		</div>
-		<h6>Embed mode</h6>
+		<h6>{{ $t("api.embed") }}</h6>
 		<div class="mb-2 btn-gap">
 			<CopyButton :factory="API.copyEmbed" class="btn-secondary">
-				Copy embed HTML code
+				{{ $t("api.copyEmbed") }}
 			</CopyButton>
 			<CopyButton :factory="API.copyEmbedUrl" class="btn-secondary">
-				Copy just the URL
+				{{ $t("api.copyEmbedUrl") }}
 			</CopyButton>
 		</div>
-		<h6>SDK mode</h6>
+		<h6>{{ $t("api.sdk") }}</h6>
 		<div class="btn-gap">
 			<CopyButton :factory="API.copySDK" class="btn-secondary">
-				Copy SDK script tag
+				{{ $t("api.copySDK") }}
 			</CopyButton>
 			<CopyButton :factory="API.copyImg" class="btn-secondary">
-				Copy SDK &lt;img&gt; code
+				{{ $t("api.copyImg") }}
 			</CopyButton>
 		</div>
 	</section>

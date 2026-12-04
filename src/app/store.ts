@@ -73,6 +73,15 @@ interface StockfishLine {
 	pgn: string;
 }
 
+interface SyzygyHeader {
+	/**
+	 * The tablebase category of the position, such as "win" or "cursed-win".
+	 */
+	outcome: string;
+	/** The side to move. */
+	side: "w" | "b";
+}
+
 interface SyzygyLine {
 	leaf: boolean;
 	searching: boolean;
@@ -118,7 +127,7 @@ const defaultState = {
 	},
 	stockfish: STOCKFISH,
 	syzygy: {
-		header: null,
+		header: null as SyzygyHeader | null,
 		lines: null as SyzygyLine[] | null,
 	},
 };
@@ -132,23 +141,27 @@ export function onSession(callback: Action): void {
 	onSessionLoad.push(callback);
 }
 
-// localStorage and sessionStorage are shared by all apps on mutsuntsai.github.io,
-// so the keys must be prefixed.
+// localStorage and sessionStorage are shared by all apps on
+// mutsuntsai.github.io, so the keys must be prefixed.
 export const SETTINGS_KEY = "fen-tool:settings";
 const STATE_KEY = "fen-tool:state";
 
 /**
- * Moves the data from the old unprefixed keys, which collide with other apps on the same origin
- * (in particular, ReferenceFinder also used "settings").
+ * Moves the data from the old unprefixed keys, which collide with other apps
+ * on the same origin (in particular, ReferenceFinder also used "settings").
  *
  * TODO: Migration code; can be removed after 2027-10.
  */
 function migrateStorage(): void {
 	try {
 		const oldSettings = localStorage.getItem("settings");
-		if(oldSettings !== null && localStorage.getItem(SETTINGS_KEY) === null) {
+		if(
+			oldSettings !== null &&
+			localStorage.getItem(SETTINGS_KEY) === null
+		) {
 			const data = JSON.parse(oldSettings);
-			// Settings persisted by ReferenceFinder (zustand) have the shape { state, version }; leave those alone.
+			// Settings persisted by ReferenceFinder (zustand) have the shape
+			// { state, version }; leave those alone.
 			const isReferenceFinder = data && typeof data == "object" && "state" in data && "version" in data;
 			if(!isReferenceFinder) {
 				localStorage.setItem(SETTINGS_KEY, oldSettings);
@@ -185,7 +198,8 @@ export function initSession(): void {
 		deepAssign(state, savedState);
 	}
 
-	status.stockfish.status = store.Stockfish.downloaded ? StockfishStatus.ready : StockfishStatus.notDownloaded;
+	status.stockfish.status = store.Stockfish.downloaded ?
+		StockfishStatus.ready : StockfishStatus.notDownloaded;
 
 	for(const action of onSessionLoad) action();
 
@@ -211,13 +225,18 @@ interface RenderSizeInfo {
 	width: number;
 }
 
-export function getRenderSize(tp?: HTMLCanvasElement, horTemplate?: boolean, requestWidth?: number): RenderSizeInfo {
+export function getRenderSize(
+	tp?: HTMLCanvasElement,
+	horTemplate?: boolean,
+	requestWidth?: number
+): RenderSizeInfo {
 	const { size, w } = store.board;
 	const { border, margin } = getDimensions(store.board, horTemplate);
 	const bSize = border.size;
 	const tSize = horTemplate ? BOARD_SIZE : TEMPLATE_SIZE;
 	const files = tp ? tSize : w;
-	const factor = (tp || cnvMain).clientWidth / (size * files + bSize * 2 + margin.x);
+	const factor = (tp || cnvMain).clientWidth /
+		(size * files + bSize * 2 + margin.x);
 	const s = size * factor;
 	const offset = {
 		x: (bSize + margin.x) * factor,
@@ -225,7 +244,8 @@ export function getRenderSize(tp?: HTMLCanvasElement, horTemplate?: boolean, req
 		r: bSize * factor,
 		b: (bSize + margin.y) * factor,
 	};
-	const width = ((requestWidth || w) * size + border.size * 2 + margin.x) * factor;
+	const width = ((requestWidth || w) * size +
+		border.size * 2 + margin.x) * factor;
 	return { s, offset, width };
 }
 

@@ -1,11 +1,16 @@
 <template>
-	<section :class="{ show: state.tab == 7 }" v-show="state.tab == 7">
+	<section v-show="state.tab == 7" :class="{ show: state.tab == 7 }">
 		<div class="mb-3">
-			<Radio v-model="state.compute" label="Tool:" :text="['Popeye', 'Stockfish', 'Syzygy']" :value="['py', 'sf', 'sy']" />
+			<Radio
+				v-model="state.compute"
+				:label="$t('compute.tool')"
+				:text="['Popeye', 'Stockfish', 'Syzygy']"
+				:value="['py', 'sf', 'sy']"
+			/>
 		</div>
-		<Popeye />
-		<Stockfish />
-		<Syzygy />
+		<Popeye/>
+		<Stockfish/>
+		<Syzygy/>
 	</section>
 </template>
 

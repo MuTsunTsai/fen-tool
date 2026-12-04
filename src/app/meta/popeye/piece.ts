@@ -30,7 +30,9 @@ export function parsePieceCommand(input: string): string | null {
 				const g2 = list.match(new RegExp(onePieceList, "i"))!.groups!;
 				const p = g2.p.toUpperCase();
 				const squares = g2.sq.match(new RegExp(SQ, "g"))!;
-				for(const sq of squares) board[parseSquare(sq)] = getPieceName(color as Color, p);
+				for(const sq of squares) {
+					board[parseSquare(sq)] = getPieceName(color as Color, p);
+				}
 			}
 		}
 	}

@@ -3,12 +3,15 @@ import { orthodoxFEN } from "app/interface/squares";
 import { onSession, state, status } from "app/store";
 import { importGame, loadChessModule } from "./play/play";
 import { alert } from "app/meta/dialogs";
+import { t } from "app/i18n";
 
 const TOO_MANY_REQUESTS = 429;
 const COOL_DOWN_TIME = 61;
 const MAX_PIECES = 7;
 
 onSession(() => {
+	// The header used to be a string in older versions
+	if(typeof state.syzygy.header != "object") state.syzygy.header = null;
 	if(state.syzygy.lines) {
 		const lines = state.syzygy.lines;
 		lines.forEach(l => l.searching = false);
@@ -41,7 +44,8 @@ async function api(fen, ctx) {
 	try {
 		if(!ctx.running) return null;
 		const ready = ctx.ready;
-		ctx.ready = ready.then(() => sleep(1)); // Restrict to 1 request per second
+		// Restrict to 1 request per second
+		ctx.ready = ready.then(() => sleep(1));
 		await ready;
 		if(!ctx.running) return null;
 		const response = await fetch("https://tablebase.lichess.ovh/standard?fen=" + fen);
@@ -51,7 +55,7 @@ async function api(fen, ctx) {
 			return await api(fen, ctx);
 		} else { return await response.json(); }
 	} catch {
-		throw new Error("Unable to connect to the server. Please check your network connection.");
+		throw new Error(t("syzygy.connectionError"));
 	}
 }
 
@@ -62,9 +66,8 @@ async function run(ctx) {
 
 	// Initialize
 	const json = await api(chess.fen(), ctx);
-	const side = chess.turn() == "w" ? "White" : "Black";
 	const outcome = json.category;
-	state.syzygy.header = `The position is a ${outcome} for ${side}.`;
+	state.syzygy.header = { outcome, side: chess.turn() };
 	if(outcome == "unknown" || outcome.includes("loss") || !ctx.running) return;
 	state.syzygy.lines = [];
 
@@ -116,7 +119,9 @@ async function search(line, ctx) {
 	const hasDtm = typeof line.dtm == "number";
 	const moves = chess.moves({ verbose: true });
 	const json = await api(line.fen, ctx);
-	const defenses = new Set(json.moves.filter(m => m.category == ctx.outcome).map(m => m.uci));
+	const defenses = new Set(
+		json.moves.filter(m => m.category == ctx.outcome).map(m => m.uci)
+	);
 	const tasks = moves
 		.filter(m => defenses.has(m.from + m.to + (m.promotion || "")))
 		.map(m => queryDefense(m, ctx, hasDtm));
@@ -131,7 +136,9 @@ async function search(line, ctx) {
 	const continuations = results.filter(r => ctx.op != "draw" && r.moves.length > 0 || r.moves.length == 1);
 	if(continuations.length == 0) return;
 	const unique = continuations.length == 1;
-	const branches = continuations.map(r => createBranch(r, line, unique, chess, ctx));
+	const branches = continuations.map(
+		r => createBranch(r, line, unique, chess, ctx)
+	);
 	const lines = state.syzygy.lines.concat();
 	const index = lines.indexOf(line);
 	if(unique) { lines.splice(index, 1, ...branches); } else {
@@ -201,10 +208,10 @@ export const Syzygy = {
 			state.syzygy.header = null;
 			state.syzygy.lines = null;
 			ctx.fen = orthodoxFEN();
-			if(!ctx.fen) throw new Error("Only orthodox chess is supported.");
+			if(!ctx.fen) throw new Error(t("common.onlyOrthodox"));
 			const count = ctx.fen.split(" ")[0].match(/[a-z]/ig)?.length;
 			if(count > MAX_PIECES) {
-				throw new Error(`Only supports position with up to ${MAX_PIECES} pieces.`);
+				throw new Error(t("syzygy.maxPieces", [MAX_PIECES]));
 			}
 			await run(ctx);
 		} catch(e) {

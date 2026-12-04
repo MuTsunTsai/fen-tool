@@ -2,6 +2,7 @@ import { squares, setFEN } from "app/interface/squares";
 import { store } from "app/store";
 import { makeForsyth, toYACPDB, toSquare, convertSN, emptyBoard } from "app/meta/fen";
 import { alert } from "app/meta/dialogs";
+import { t } from "app/i18n";
 import { CHAR_A_OFFSET } from "app/meta/constants";
 import { problemId } from "./pdb";
 
@@ -16,7 +17,7 @@ export const YACPDB = {
 		try {
 			gtag("event", "fen_yacpdb_get");
 			bt.disabled = true;
-			bt.value = "Fetching...";
+			bt.value = t("db.fetching");
 			const url = "https://yacpdb.org/gateway/ql?q=" + encodeURIComponent(`Id('${problemId.value}')`);
 			const response = await fetch("https://corsproxy.io/?" + url);
 			const json = await response.json();
@@ -33,10 +34,10 @@ export const YACPDB = {
 				setFEN(makeForsyth(values, w, h));
 			}
 		} catch {
-			alert("An error has occurred. Please try again later.");
+			alert(t("common.error"));
 		} finally {
 			bt.disabled = false;
-			bt.value = "Get FEN";
+			bt.value = t("db.getFEN");
 		}
 	},
 	search() {

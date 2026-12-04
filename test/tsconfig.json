@@ -9,6 +9,7 @@
 		"noEmit": true,
 		"skipLibCheck": true,
 		"strict": true,
+		"resolveJsonModule": true,
 		"target": "ESNext",
 		"sourceMap": true,
 		"types": [
@@ -17,6 +18,9 @@
 		"paths": {
 			"app/*": [
 				"../src/app/*"
+			],
+			"locale/*": [
+				"../src/locale/*"
 			]
 		}
 	},

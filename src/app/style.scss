@@ -471,3 +471,26 @@ label[for] {
 		--bs-card-bg: #555;
 	}
 }
+
+/*
+Flag emojis for the language menu. Segoe UI Emoji (Windows) doesn't support flags,
+so we use a subset of Twemoji Mozilla (only the flags of the supported languages)
+if none of the system fonts below is available.
+Note that showing the flags requires COLR/CPAL (v0) support, see https://caniuse.com/colr
+*/
+@font-face {
+	font-family: Flag;
+	src:
+		local("Twemoji Mozilla"),
+		local("Apple Color Emoji"),
+		local("Noto Color Emoji"),
+		local("EmojiOne Color"),
+		local("Android Emoji"),
+		url("./fonts/twemoji.woff2") format("woff2"),
+		url("./fonts/twemoji.ttf") format("truetype");
+	unicode-range: U+1F1E6-1F1FF;
+}
+
+.flag {
+	font-family: Flag, var(--bs-body-font-family);
+}

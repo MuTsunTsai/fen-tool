@@ -49,7 +49,9 @@ export function drawBoard(
 	if(!ghost) drawBorder(ctx, border, w, h, margin);
 }
 
-function setupContext(ctx: CanvasRenderingContext2D, context: DrawContext): void {
+function setupContext(
+	ctx: CanvasRenderingContext2D, context: DrawContext
+): void {
 	const { dpr } = context;
 	const { w, h, offset } = context.info;
 	ctx.canvas.width = w * dpr;
@@ -59,7 +61,9 @@ function setupContext(ctx: CanvasRenderingContext2D, context: DrawContext): void
 	ctx.translate(offset.x, offset.y);
 }
 
-function drawBackground(ctx: CanvasRenderingContext2D, options: BoardOptions): void {
+function drawBackground(
+	ctx: CanvasRenderingContext2D, options: BoardOptions
+): void {
 	const { w, h } = options;
 	for(let i = 0; i < h; i++) {
 		for(let j = 0; j < w; j++) {
@@ -84,7 +88,10 @@ function background(pattern: string | undefined, i: number, j: number): number {
 	return bg;
 }
 
-function drawBorder(ctx: CanvasRenderingContext2D, border: Border, w: number, h: number, margin: IPoint): void {
+function drawBorder(
+	ctx: CanvasRenderingContext2D,
+	border: Border, w: number, h: number, margin: IPoint
+): void {
 	ctx.save();
 	ctx.translate(margin.x, 0);
 	w -= margin.x;
@@ -102,7 +109,9 @@ function drawBorder(ctx: CanvasRenderingContext2D, border: Border, w: number, h:
 	ctx.restore();
 }
 
-function drawCoordinates(ctx: CanvasRenderingContext2D, options: BoardOptions, bSize: number): void {
+function drawCoordinates(
+	ctx: CanvasRenderingContext2D, options: BoardOptions, bSize: number
+): void {
 	const { size, w, h } = options;
 	ctx.font = "15px sans-serif";
 	ctx.strokeStyle = "black";
@@ -127,7 +136,9 @@ function drawCoordinates(ctx: CanvasRenderingContext2D, options: BoardOptions, b
 	}
 }
 
-function drawBlank(ctx: CanvasRenderingContext2D, i: number, j: number, options: BoardOptions): void {
+function drawBlank(
+	ctx: CanvasRenderingContext2D, i: number, j: number, options: BoardOptions
+): void {
 	const light = background(options.pattern, i, j);
 	const size = options.size;
 	ctx.save();

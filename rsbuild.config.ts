@@ -9,10 +9,21 @@ import { pluginSass } from "@rsbuild/plugin-sass";
 import { RsdoctorRspackPlugin } from "@rsdoctor/rspack-plugin";
 import postcssPresetEnv from "postcss-preset-env";
 import { createDescendantRegExp, makeTest } from "@mutsuntsai/rsbuild-utils";
+import { createI18n } from "vue-i18n";
+
+import en from "./src/locale/en.json";
 
 const isProduction = process.env.NODE_ENV === "production";
 const useRsdoctor = false;
 const inspectBuild = false;
+
+/** The vue-i18n instance for SSG; the static HTML is rendered in English. */
+const ssgI18n = createI18n({
+	legacy: false,
+	locale: "en",
+	messages: { en },
+	warnHtmlMessage: false,
+});
 
 export default defineConfig({
 	dev: {
@@ -26,7 +37,7 @@ export default defineConfig({
 		},
 	},
 	source: {
-		include: [/yaml/, /chess\.js/],
+		include: [/yaml/, /chess\.js/, /vue-i18n/, /@intlify/],
 		entry: {
 			"index": "./src/app/main.ts",
 			"api/index": "./src/api/api.ts",
@@ -42,7 +53,9 @@ export default defineConfig({
 		},
 		define: {
 			// __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: true,
+			__VUE_I18N_FULL_INSTALL__: true,
 			__VUE_I18N_LEGACY_API__: false,
+			__INTLIFY_PROD_DEVTOOLS__: false,
 		},
 		tsconfigPath: "./src/app/tsconfig.json",
 	},
@@ -75,6 +88,13 @@ export default defineConfig({
 						test: createDescendantRegExp("vue"),
 						name: "vue",
 						chunks: "all",
+					},
+					i18n: {
+						// Other locales are loaded on demand.
+						test: makeTest(createDescendantRegExp("vue-i18n"), /locale[\\/]en\.json$/),
+						name: "vue-i18n",
+						chunks: "all",
+						priority: 1,
 					},
 					chess: {
 						test: makeTest(/chess\.js/, /[\\/]modules[\\/]chess[\\/]/),
@@ -125,6 +145,9 @@ export default defineConfig({
 			entry: {
 				index: "./src/vue/app.vue",
 			},
+			// The static HTML is rendered in English;
+			// the locale is switched after hydration.
+			appFactory: app => app.use(ssgI18n),
 			jsdom(global) {
 				global.matchMedia = () => ({ matches: false });
 				global.HTMLCanvasElement.prototype.getContext = () => ({});
@@ -191,7 +214,8 @@ export default defineConfig({
 
 			appendPlugins(new InjectManifest({
 				swSrc: "./src/service/sw.js",
-				exclude: [/\.ttf$/, /stockfish/],
+				// Locales other than English are loaded (and cached) on demand.
+				exclude: [/\.ttf$/, /stockfish/, /[\\/]locale-[\w-]+\.\w+\.js$/],
 			}));
 		},
 	},

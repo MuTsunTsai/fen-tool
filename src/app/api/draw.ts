@@ -7,7 +7,9 @@ import type { BoardOptions } from "app/meta/option";
 const CN = document.getElementById("CN") as HTMLCanvasElement;
 const ctx = CN.getContext("2d")!;
 
-export function draw(squares: string[], options: BoardOptions): HTMLCanvasElement {
+export function draw(
+	squares: string[], options: BoardOptions
+): HTMLCanvasElement {
 	const { w, h } = getDimensions(options);
 	CN.width = w * dpr;
 	CN.height = h * dpr;

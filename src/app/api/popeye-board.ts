@@ -4,7 +4,6 @@ import { getDimensions, makeOption } from "app/meta/option";
 import { drawBoard } from "app/view/draw";
 import { animate, animeSettings, stopAnimation } from "app/view/animation";
 import { hasAsset, setAsset } from "app/view/asset";
-
 import STYLES from "./popeye-board.css?raw";
 
 import type { BoardOptions } from "app/meta/option";
@@ -44,7 +43,6 @@ const SVG_FIRST = `<svg width="16" height="16" viewBox="0 0 16 16" fill="current
 const SVG_PREV = `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11 3L5.5 8l5.5 5V3z"/></svg>`;
 const SVG_NEXT = `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3l5.5 5L5 13V3z"/></svg>`;
 const SVG_LAST = `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M10.5 3v10H12V3h-1.5z"/><path d="M4 3l5.5 5L4 13V3z"/></svg>`;
-
 
 export type NavigateAction = "first" | "prev" | "next" | "last";
 
@@ -176,7 +174,10 @@ export class PopeyeBoardElement extends HTMLElement {
 	}
 
 	/** Play a move animation. */
-	doAnimate(before: string, after: string, instruction: string, reverse: boolean = false): Promise<void> {
+	doAnimate(
+		before: string, after: string,
+		instruction: string, reverse: boolean = false
+	): Promise<void> {
 		if(!this.ready) {
 			this.drawFEN(reverse ? before : after);
 			return Promise.resolve();

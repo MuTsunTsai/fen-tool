@@ -99,7 +99,9 @@ export class PopeyeSolutionElement extends HTMLElement {
 		}
 	}
 
-	/** Parse the pieceMap attribute and inject it before calling formatSolution. */
+	/**
+	 * Parse the pieceMap attribute and inject it before calling formatSolution.
+	 */
 	private parsePieceMap(): Record<string, string> {
 		const attr = this.dataset.pieceMap;
 		if(!attr) return {};
@@ -186,12 +188,16 @@ export class PopeyeSolutionElement extends HTMLElement {
 				)
 			) {
 				await this.board.doAnimate(
-					newStep.dataset.fen!, oldStep.dataset.fen!, oldStep.dataset.anime, true
+					newStep.dataset.fen!, oldStep.dataset.fen!,
+					oldStep.dataset.anime, true
 				);
 			} else {
-				const before = newStep.dataset.before || this.steps[index - 1]?.dataset.fen;
+				const before = newStep.dataset.before ||
+					this.steps[index - 1]?.dataset.fen;
 				if(newStep.dataset.anime && before) {
-					await this.board.doAnimate(before, newStep.dataset.fen!, newStep.dataset.anime);
+					await this.board.doAnimate(
+						before, newStep.dataset.fen!, newStep.dataset.anime
+					);
 				} else {
 					this.board.stop();
 					this.board.drawFEN(newStep.dataset.fen!);

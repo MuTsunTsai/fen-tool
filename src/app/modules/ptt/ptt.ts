@@ -39,7 +39,9 @@ export function generate(
 	return result;
 }
 
-function square(bbs: BbsOptions, value: string, us: string, bg: string): string {
+function square(
+	bbs: BbsOptions, value: string, us: string, bg: string
+): string {
 	let result = "";
 	if(value.startsWith("-")) {
 		value = value.substring(1);

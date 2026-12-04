@@ -5,6 +5,7 @@ import { squares, setFEN } from "app/interface/squares";
 import { types } from "app/view/piece";
 import { toSquare } from "app/meta/fen";
 import { alert } from "app/meta/dialogs";
+import { t } from "app/i18n";
 
 export const problemId = shallowRef("");
 
@@ -13,16 +14,16 @@ export const PDB = {
 		try {
 			gtag("event", "fen_pdb_get");
 			bt.disabled = true;
-			bt.value = "Fetching...";
+			bt.value = t("db.fetching");
 			const url = pdbURL + encodeURIComponent(`PROBID='${problemId.value}'`);
 			const response = await fetch("https://corsproxy.io/?" + url);
 			const text = await response.text();
 			setFEN(text.match(/<b>FEN:<\/b> (.+)/)![1], true);
 		} catch {
-			alert("An error has occurred. Please try again later.");
+			alert(t("common.error"));
 		} finally {
 			bt.disabled = false;
-			bt.value = "Get FEN";
+			bt.value = t("db.getFEN");
 		}
 	},
 	search() {

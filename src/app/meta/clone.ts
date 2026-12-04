@@ -3,7 +3,9 @@
  * Deeply clone the nested contents of an object.
  * Objects on all depths will be cloned, not referred.
  */
-export function deepAssign<T>(target: T, source: T, skipPropertiesNotInTarget = false): T {
+export function deepAssign<T>(
+	target: T, source: T, skipPropertiesNotInTarget = false
+): T {
 	if(!(source instanceof Object)) return target;
 
 	// This also applies to the case where s is an array.
@@ -11,11 +13,16 @@ export function deepAssign<T>(target: T, source: T, skipPropertiesNotInTarget = 
 	const keys = Object.keys(source) as (keyof T)[];
 
 	for(const k of keys) {
-		if(skipPropertiesNotInTarget && target instanceof Object && !(k in target)) continue;
+		if(
+			skipPropertiesNotInTarget &&
+			target instanceof Object &&
+			!(k in target)
+		) continue;
 		const v = source[k];
 		if(!(v instanceof Object)) {
 			target[k] = v; // primitive values can be copied directly
-		} else if(target[k] instanceof Object && target[k] != v) { // Make sure that reference is different
+		} else if(target[k] instanceof Object && target[k] != v) {
+			// Make sure that reference is different
 			target[k] = deepAssign(target[k], v, skipPropertiesNotInTarget);
 		} else {
 			target[k] = clonePolyfill(v);

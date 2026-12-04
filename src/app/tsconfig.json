@@ -5,6 +5,7 @@
 		"moduleResolution": "bundler",
 		"module": "ESNext",
 		"strict": true,
+		"resolveJsonModule": true,
 		"target": "ESNext",
 		"skipLibCheck": true,
 		"lib": [
@@ -21,6 +22,9 @@
 			],
 			"@/*": [
 				"../vue/*"
+			],
+			"locale/*": [
+				"../locale/*"
 			]
 		}
 	},

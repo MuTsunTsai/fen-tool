@@ -34,7 +34,7 @@
 		".*rc.json": ".$(capture)ignore",
 		".eslintrc.json": "eslint-local-rules.js",
 		".gitignore": ".gitattributes",
-		"README.md": "LICENSE.md",
+		"README.md": "LICENSE.md, README.*.md",
 		"package.json": "pnpm-*.yaml, .npmrc"
 	},
 	"files.exclude": {

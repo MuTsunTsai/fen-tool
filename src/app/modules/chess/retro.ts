@@ -35,7 +35,9 @@ interface CastlingRights {
 
 const MAX_UNITS = 16;
 
-export function createRetractContext(arg: RetroMove, chess: Chess): RetractContext | null {
+export function createRetractContext(
+	arg: RetroMove, chess: Chess
+): RetractContext | null {
 	if(!arg) return null;
 	const { from, to, unpromote } = arg;
 	if(chess.get(to)) return null;
@@ -46,7 +48,9 @@ export function createRetractContext(arg: RetroMove, chess: Chess): RetractConte
 
 	const type = chess.get(from)!.type;
 	if(!basicLegalCheck(type, ep, unpromote)) return null;
-	if(!epLegalCheck(chess.state.history[chess.state.moveNumber], from, to)) return null;
+	if(!epLegalCheck(chess.state.history[chess.state.moveNumber], from, to)) {
+		return null;
+	}
 
 	const isWhite = chess.turn() == Color.black; // reversed
 	const castle = chess.getCastlingRights(isWhite ? Color.white : Color.black);
@@ -61,10 +65,14 @@ export function createRetractContext(arg: RetroMove, chess: Chess): RetractConte
 	if(piece.type == "p" && (isWhite && rank == "2" || !isWhite && rank == "7")) return null;
 	if(!temp.put(piece, to)) return null;
 
-	return { type, ep, uncapture, unpromote, isWhite, temp, piece, rank, from, to };
+	return {
+		type, ep, uncapture, unpromote, isWhite, temp, piece, rank, from, to,
+	};
 }
 
-function basicLegalCheck(type: PieceSymbol | undefined, ep: boolean, unpromote?: boolean): boolean {
+function basicLegalCheck(
+	type: PieceSymbol | undefined, ep: boolean, unpromote?: boolean
+): boolean {
 	if(!type) return false;
 	if(ep && type != "p") return false;
 	if(unpromote && (type == "p" || type == "k")) return false;
@@ -72,7 +80,8 @@ function basicLegalCheck(type: PieceSymbol | undefined, ep: boolean, unpromote?:
 }
 
 function epLegalCheck(last: Move, from: Square, to: Square): boolean {
-	// If the last retraction is en passant, the only legal retraction is the 2-step pawn
+	// If the last retraction is en passant,
+	// the only legal retraction is the 2-step pawn
 	if(last && last.flags == "e") {
 		const expectedFrom = last.to.replace("3", "4").replace("6", "5");
 		const expectedTo = last.to.replace("3", "2").replace("6", "7");
@@ -81,8 +90,11 @@ function epLegalCheck(last: Move, from: Square, to: Square): boolean {
 	return true;
 }
 
-function castleLegalCheck(type: PieceSymbol, castle: CastlingRights, isWhite: boolean, from: Square): boolean {
-	// If we've ever uncastled, the corresponding king or rook cannot be moved anymore
+function castleLegalCheck(
+	type: PieceSymbol, castle: CastlingRights, isWhite: boolean, from: Square
+): boolean {
+	// If we've ever uncastled,
+	// the corresponding king or rook cannot be moved anymore
 	if(type == "k" && (castle.k || castle.q)) return false;
 	if(type == "r" && from == (isWhite ? "a1" : "a8") && castle.q) return false;
 	if(type == "r" && from == (isWhite ? "h1" : "h8") && castle.k) return false;
@@ -98,7 +110,10 @@ export function tryUncapture(context: RetractContext, chess: Chess): boolean {
 		console.log("Cannot uncapture a pawn at the 1st or the 8th rank.");
 		return false;
 	}
-	if(chess.board().flat().filter(p => p && p.color == color).length >= MAX_UNITS) {
+	if(
+		chess.board().flat().filter(p => p && p.color == color).length >=
+		MAX_UNITS
+	) {
 		console.log("Too many uncapturing.");
 		return false;
 	}
@@ -150,7 +165,9 @@ export function checkRetraction(context: RetractContext): Move | null {
 
 	// Check if the retraction is legal
 	const moves = temp.moves({ verbose: true });
-	const move = moves.find(m => m.from == to && m.to == from && (!unpromote || m.promotion == type));
+	const move = moves.find(
+		m => m.from == to && m.to == from && (!unpromote || m.promotion == type)
+	);
 	if(!move) return null;
 	const test = testOtherSideCheck(move.before);
 	if(test.isCheck()) {
