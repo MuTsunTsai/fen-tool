@@ -1,9 +1,8 @@
 {
 	"compilerOptions": {
-		"baseUrl": "../",
 		"allowJs": true,
 		"noEmit": true,
-		"moduleResolution": "node",
+		"moduleResolution": "bundler",
 		"module": "ESNext",
 		"strict": true,
 		"target": "ESNext",
@@ -15,7 +14,12 @@
 		],
 		"types": [
 			"gtag.js"
-		]
+		],
+		"paths": {
+			"app/*": [
+				"../app/*"
+			]
+		}
 	},
 	"include": [
 		"**/*.ts",

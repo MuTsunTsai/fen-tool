@@ -1,8 +1,7 @@
 {
 	"compilerOptions": {
 		"allowJs": true,
-		"baseUrl": "../",
-		"moduleResolution": "node",
+		"moduleResolution": "bundler",
 		"module": "ESNext",
 		"noEmit": true,
 		"strict": true,
@@ -12,8 +11,11 @@
 			"gtag.js"
 		],
 		"paths": {
+			"app/*": [
+				"../app/*"
+			],
 			"@/*": [
-				"./vue/*"
+				"../vue/*"
 			]
 		}
 	},

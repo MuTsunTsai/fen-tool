@@ -1,11 +1,11 @@
 {
 	"compilerOptions": {
-		"baseUrl": "../src/",
 		"rootDir": "../",
 		"outDir": "../build/",
 		"allowJs": true,
 		"isolatedModules": true,
-		"moduleResolution": "node",
+		"module": "ESNext",
+		"moduleResolution": "bundler",
 		"noEmit": true,
 		"skipLibCheck": true,
 		"strict": true,
@@ -14,7 +14,11 @@
 		"types": [
 			"node"
 		],
-		"paths": {}
+		"paths": {
+			"app/*": [
+				"../src/app/*"
+			]
+		}
 	},
 	"include": [
 		"./**/*.ts",
