@@ -2,10 +2,9 @@ minimumReleaseAge: 600
 minimumReleaseAgeExclude:
   - "@mutsuntsai/*"
 allowBuilds:
-  "@swc/core": true
-  core-js: true
-  esbuild: true
-  unrs-resolver: true
+  "@swc/core": false
+  core-js: false
+  unrs-resolver: false
 updateConfig:
   ignoreDependencies:
   - chess.js
