@@ -10,10 +10,14 @@ self.__WB_DISABLE_DEV_LOGS = true;
 
 // COOP-COEP headers, for multi-thread wasm
 // https://github.com/GoogleChrome/workbox/issues/2963
+// We use `require-corp` instead of `credentialless`, as Safari only
+// supports the former. Third-party resources loaded without CORS
+// must then have CORP (e.g. gtag.js), or be loaded with `crossorigin`
+// (e.g. the Buy Me a Coffee button in the footer).
 const headersPlugin = {
 	handlerWillRespond: ({ response }) => {
 		const headers = new Headers(response.headers);
-		headers.set("Cross-Origin-Embedder-Policy", "credentialless");
+		headers.set("Cross-Origin-Embedder-Policy", "require-corp");
 		headers.set("Cross-Origin-Opener-Policy", "same-origin");
 
 		return Promise.resolve(new Response(response.body, {
@@ -29,7 +33,7 @@ const headersPlugin = {
 // (custom workbox cache names are used as-is).
 const CACHE_MODULES = "fen-tool-modules";
 const CACHE_ASSETS = "fen-tool-assets";
-const CACHE_THIRD_PARTY = "fen-tool-thirdParty";
+const CACHE_THIRD_PARTY = "fen-tool-third-party";
 
 // Default resources use StaleWhileRevalidate strategy
 // Need to store in a different cache,
@@ -146,7 +150,10 @@ async function migrateCache(oldName, newName) {
 async function migrateCaches() {
 	await Promise.all([
 		migrateCache("modules", CACHE_MODULES),
-		migrateCache("thirdParty", CACHE_THIRD_PARTY),
+		// Old third-party caches may hold opaque responses,
+		// which are blocked under `COEP: require-corp`.
+		caches.delete("thirdParty"),
+		caches.delete("fen-tool-thirdParty"),
 		caches.delete("assets"),
 	]);
 }

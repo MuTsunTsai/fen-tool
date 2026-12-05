@@ -10,8 +10,8 @@ const BASE = `stockfish-${STOCKFISH_VERSION}`;
 
 /**
  * The files of the engine to use. The multi-threaded engine requires
- * SharedArrayBuffer, which is not available in all browsers
- * (e.g. Safari doesn't support `COEP: credentialless`).
+ * SharedArrayBuffer, which needs cross-origin isolation
+ * (see tools/isolation.js) and is not available in all environments.
  *
  * The first file is the engine;
  * it loads the .wasm file next to it with the same name.

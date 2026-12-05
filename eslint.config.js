@@ -35,6 +35,7 @@ export default defineConfig([
 			globals: {
 				gtag: true,
 				isHttps: true,
+				swAtLoad: true,
 			},
 		},
 	},

@@ -18,6 +18,10 @@
 			gtag("js", new Date());
 			gtag("config", "G-NCH5HC15TN");
 		}
+		// The service worker that served this document, before any update
+		// takes over; see tools/isolation.js
+		window.swAtLoad = "serviceWorker" in navigator && navigator.serviceWorker.controller ?
+			navigator.serviceWorker.controller.scriptURL : null;
 		if(isHttps && "serviceWorker" in navigator) {
 			navigator.serviceWorker.register("./sw.js", { scope: "/fen-tool/" });
 		}

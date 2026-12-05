@@ -12,7 +12,9 @@
 		</div>
 		<div class="text-center mt-3">
 			<a href="https://www.buymeacoffee.com/mutsuntsai" target="_blank">
+				<!-- crossorigin is required under COEP: require-corp -->
 				<img
+					crossorigin="anonymous"
 					width="235"
 					height="50"
 					src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=☕&slug=mutsuntsai&button_colour=6f431f&font_colour=ffffff&font_family=Lato&outline_colour=ffffff&coffee_colour=FFDD00"

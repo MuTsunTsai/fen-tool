@@ -5,18 +5,24 @@
  * browser supports it. Only then can we tell whether SharedArrayBuffer
  * (and thus multi-threaded WASM) is available.
  *
- * Pitfalls (learned from the kid-choice project):
+ * Pitfalls (see the PWA skill; learned from kid-choice and kid-puzzle):
  *
  * - Don't use `navigator.serviceWorker.ready`. Other apps on the same origin
  *   may register service workers with a larger scope, and `ready` could
  *   resolve with those registrations,
  *   so we would reload before ours takes over.
  *   Wait for our own registration to activate instead.
+ * - To tell whether this document was served by our service worker, check the
+ *   controller at load time (`swAtLoad`, recorded in index.html before the
+ *   registration), not the current one. With `skipWaiting`, a new version
+ *   takes over open pages, while the headers of this document still came
+ *   from the old one (which could differ, e.g. a different COEP).
  * - Limit the number of automatic reloads, to avoid infinite reloading.
  *   The count is only valid within a short window,
  *   so that tabs that failed before can try again later.
- * - Safari doesn't support `COEP: credentialless`, so it can't be isolated
- *   even when controlled. That's fine; it will use the single-threaded engine.
+ * - Being served by our service worker doesn't guarantee isolation (e.g. when
+ *   the browser doesn't support it). That's not a reason to reload again;
+ *   it will just use the single-threaded engine.
  */
 
 const MAX_RELOADS = 2;
@@ -75,7 +81,7 @@ export async function ensureControlled(beforeReload) {
 		// Same as in index.html; this returns the existing registration.
 		const reg = await navigator.serviceWorker.register("./sw.js", { scope: "/fen-tool/" });
 		const worker = await whenActivated(reg);
-		if(navigator.serviceWorker.controller?.scriptURL == worker.scriptURL) {
+		if(swAtLoad == worker.scriptURL) {
 			writeReloads(0);
 			return true;
 		}
