@@ -143,8 +143,17 @@ function getSavedLocale(): string | null {
 }
 
 /**
+ * Sets the locale actually in use as a GA user property.
+ * It only takes effect on the events sent after this.
+ */
+function reportLocale(): void {
+	gtag("set", "user_properties", { app_locale: i18n.global.locale.value });
+}
+
+/**
  * Switches the locale.
- * @param save Whether to persist it as the user's setting.
+ * @param save Whether to persist it as the user's setting,
+ * which means the user is the one making the change.
  */
 export async function setLocale(loc: string, save = true): Promise<void> {
 	if(!locales.includes(loc)) return;
@@ -163,13 +172,16 @@ export async function setLocale(loc: string, save = true): Promise<void> {
 		return;
 	}
 	i18n.global.locale.value = loc;
+	reportLocale();
+	if(save) gtag("event", "fen_locale_change");
 }
 
 /**
  * The locale to be used on startup;
  * this also starts loading it as early as possible.
  */
-const initialLocale = getSavedLocale() ??
+const savedLocale = getSavedLocale();
+const initialLocale = savedLocale ??
 	detectLocale(navigator.languages ?? [navigator.language]);
 if(initialLocale != DEFAULT_LOCALE) {
 	loadLocale(initialLocale).catch(() => { /* handled in setLocale */ });
@@ -191,5 +203,11 @@ export function initLocale(): void {
 		if(e.key == LOCALE_KEY && e.newValue) setLocale(e.newValue, false);
 	});
 
-	setLocale(initialLocale, false);
+	setLocale(initialLocale, false).then(() => {
+		// Also needed if the locale fails to load
+		reportLocale();
+		// A user property alone sends nothing, so an event is needed.
+		// The "page_view" event is sent before the locale is settled.
+		gtag("event", "fen_locale", { locale_source: savedLocale ? "saved" : "auto" });
+	});
 }
