@@ -50,6 +50,7 @@ export const Project = {
 		}
 	},
 	async add(popeye?: boolean) {
+		gtag("event", popeye ? "fen_project_add_popeye" : "fen_project_add");
 		if(popeye) {
 			const olive = await getOlive();
 			let input = state.popeye.input;
@@ -66,21 +67,27 @@ export const Project = {
 	async open(file: File) {
 		const content = await readFile(file);
 		const [olive, pgn] = await Promise.all([getOlive(), getPgn()]);
-		for(const parser of [
-			parseFenToolFormat,
+		// The names are used in the GA events
+		for(const [format, parser] of [
+			["fentool", parseFenToolFormat],
 			// PGN must come before the text format,
 			// which would only pick up the FEN tags.
-			pgn.parsePgnFormat,
-			olive.parseOliveFormat,
-			parseTextFormat,
-		]) {
+			["pgn", pgn.parsePgnFormat],
+			["olive", olive.parseOliveFormat],
+			["text", parseTextFormat],
+		] as const) {
 			const project = parser(content);
 			if(project) {
+				gtag("event", "fen_project_open_" + format);
 				store.project = project;
 				return;
 			}
 		}
 		alert(t("project.parseError"));
+	},
+	/** The download itself is done by the link. */
+	save() {
+		gtag("event", "fen_project_save");
 	},
 	link: shallowRef(""),
 };

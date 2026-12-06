@@ -34,6 +34,7 @@
 				download="project.fentool"
 				class="btn btn-secondary"
 				:title="$t('project.saveTitle')"
+				@click="Project.save()"
 			>
 				<i class="fa-solid fa-download"/>&ensp;{{ $t("project.save") }}
 			</a>

@@ -16,7 +16,9 @@
 		var isHttps = location.protocol == "https:";
 		if(isHttps) {
 			gtag("js", new Date());
-			gtag("config", "G-NCH5HC15TN");
+			// Keep reporting the landing URL, as the URL later carries
+			// the positions edited by the user (see pushState usages)
+			gtag("config", "G-NCH5HC15TN", { page_location: location.href });
 		}
 		// The service worker that served this document, before any update
 		// takes over; see tools/isolation.js
